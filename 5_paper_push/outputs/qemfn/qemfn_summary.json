@@ -1,0 +1,43 @@
+{
+  "best_mode": "concat",
+  "main_results": [
+    {
+      "mode": "quantum",
+      "accuracy": 0.49206349206349204,
+      "balanced_accuracy": 0.3865202702702703,
+      "macro_f1": 0.330943351222421,
+      "weighted_f1": 0.4176212876988071,
+      "macro_precision": 0.29943709541232766,
+      "macro_recall": 0.3865202702702703,
+      "n_params": 101
+    },
+    {
+      "mode": "classical_attn",
+      "accuracy": 0.544973544973545,
+      "balanced_accuracy": 0.4461036036036036,
+      "macro_f1": 0.42354212695480287,
+      "weighted_f1": 0.519831461140397,
+      "macro_precision": 0.40881155881155884,
+      "macro_recall": 0.4461036036036036,
+      "n_params": 101
+    },
+    {
+      "mode": "concat",
+      "accuracy": 0.5873015873015873,
+      "balanced_accuracy": 0.49352477477477474,
+      "macro_f1": 0.48096023775363805,
+      "weighted_f1": 0.5682743558127857,
+      "macro_precision": 0.49450113378684807,
+      "macro_recall": 0.49352477477477474,
+      "n_params": 101
+    }
+  ],
+  "n_patients": 189,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

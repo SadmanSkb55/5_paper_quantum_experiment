@@ -1,0 +1,166 @@
+{
+  "main_results": [
+    {
+      "method": "NoQ_RealWeightedFusion",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6346846846846848,
+      "macro_f1": 0.6364525162175827,
+      "weighted_f1": 0.6981062687338933,
+      "macro_precision": 0.6602296096535193,
+      "macro_recall": 0.6346846846846848
+    },
+    {
+      "method": "PQFA_on_16D_fused",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6527740240240241,
+      "macro_f1": 0.6545115723478194,
+      "weighted_f1": 0.7047862535038942,
+      "macro_precision": 0.6577721432813514,
+      "macro_recall": 0.6527740240240241
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "accuracy": 0.656084656084656,
+      "balanced_accuracy": 0.5904466966966967,
+      "macro_f1": 0.5901234070338598,
+      "weighted_f1": 0.6505877793169145,
+      "macro_precision": 0.5908371284282671,
+      "macro_recall": 0.5904466966966967
+    },
+    {
+      "method": "ANGA_Align_real",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6544857357357358,
+      "macro_f1": 0.6525332772873756,
+      "weighted_f1": 0.7023994577514346,
+      "macro_precision": 0.6534430324752905,
+      "macro_recall": 0.6544857357357358
+    }
+  ],
+  "missing_modality_results": [
+    {
+      "method": "ANGA_Align_real",
+      "modality": "both",
+      "accuracy": 0.6665718349928876,
+      "balanced_accuracy": 0.6058571428571429,
+      "macro_f1": 0.6052918414918416,
+      "weighted_f1": 0.6628803984067142
+    },
+    {
+      "method": "ANGA_Align_real",
+      "modality": "clinical_only",
+      "accuracy": 0.6031294452347085,
+      "balanced_accuracy": 0.5223333333333333,
+      "macro_f1": 0.512109964201605,
+      "weighted_f1": 0.5901909239843084
+    },
+    {
+      "method": "ANGA_Align_real",
+      "modality": "image_only",
+      "accuracy": 0.6082503556187767,
+      "balanced_accuracy": 0.5443809523809524,
+      "macro_f1": 0.5354610328006747,
+      "weighted_f1": 0.5995788653396004
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "modality": "both",
+      "accuracy": 0.6662873399715504,
+      "balanced_accuracy": 0.6103809523809524,
+      "macro_f1": 0.6046427268637795,
+      "weighted_f1": 0.6634053383000752
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "modality": "clinical_only",
+      "accuracy": 0.6238975817923187,
+      "balanced_accuracy": 0.5468571428571429,
+      "macro_f1": 0.535155615342316,
+      "weighted_f1": 0.6105210679830414
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "modality": "image_only",
+      "accuracy": 0.603271692745377,
+      "balanced_accuracy": 0.5448571428571428,
+      "macro_f1": 0.5349716894642725,
+      "weighted_f1": 0.5965307978426164
+    }
+  ],
+  "vs_references": [
+    {
+      "source": "NoQ_RealWeightedFusion",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6346846846846848,
+      "macro_f1": 0.6364525162175827,
+      "weighted_f1": 0.6981062687338933,
+      "macro_precision": 0.6602296096535193,
+      "macro_recall": 0.6346846846846848
+    },
+    {
+      "source": "PQFA_on_16D_fused",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6527740240240241,
+      "macro_f1": 0.6545115723478194,
+      "weighted_f1": 0.7047862535038942,
+      "macro_precision": 0.6577721432813514,
+      "macro_recall": 0.6527740240240241
+    },
+    {
+      "source": "ANGA_NoAlign_real",
+      "accuracy": 0.656084656084656,
+      "balanced_accuracy": 0.5904466966966967,
+      "macro_f1": 0.5901234070338598,
+      "weighted_f1": 0.6505877793169145,
+      "macro_precision": 0.5908371284282671,
+      "macro_recall": 0.5904466966966967
+    },
+    {
+      "source": "ANGA_Align_real",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6544857357357358,
+      "macro_f1": 0.6525332772873756,
+      "weighted_f1": 0.7023994577514346,
+      "macro_precision": 0.6534430324752905,
+      "macro_recall": 0.6544857357357358
+    },
+    {
+      "source": "Exp4_weighted_alpha_fusion (original, external)",
+      "accuracy": 0.6897,
+      "balanced_accuracy": 0.6,
+      "macro_f1": 0.548,
+      "weighted_f1": 0.6362,
+      "macro_precision": NaN,
+      "macro_recall": NaN
+    },
+    {
+      "source": "PQFA_on_4D_squeezed (earlier notebook, external)",
+      "accuracy": NaN,
+      "balanced_accuracy": NaN,
+      "macro_f1": 0.4967,
+      "weighted_f1": NaN,
+      "macro_precision": NaN,
+      "macro_recall": NaN
+    },
+    {
+      "source": "ANGA_tau0.2_on_4D_squeezed (earlier notebook, external)",
+      "accuracy": NaN,
+      "balanced_accuracy": NaN,
+      "macro_f1": 0.4931,
+      "weighted_f1": NaN,
+      "macro_precision": NaN,
+      "macro_recall": NaN
+    }
+  ],
+  "mean_tuned_alpha": 0.55,
+  "quantum_branch_params": 64,
+  "fused_dim": 16,
+  "n_patients": 189,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

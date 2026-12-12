@@ -1,0 +1,136 @@
+{
+  "main_results": [
+    {
+      "config": "Vanilla_NoGMML",
+      "accuracy": 0.5925925925925926,
+      "balanced_accuracy": 0.5117304804804805,
+      "macro_f1": 0.5123670485875129,
+      "weighted_f1": 0.5862225700058481,
+      "macro_precision": 0.5252107514033427,
+      "macro_recall": 0.5117304804804805
+    },
+    {
+      "config": "GradModOnly",
+      "accuracy": 0.5555555555555556,
+      "balanced_accuracy": 0.473292042042042,
+      "macro_f1": 0.47158482434373783,
+      "weighted_f1": 0.5483424119530514,
+      "macro_precision": 0.4788821138211382,
+      "macro_recall": 0.473292042042042
+    },
+    {
+      "config": "GradMod_OGM_GE",
+      "accuracy": 0.5608465608465608,
+      "balanced_accuracy": 0.4773085585585585,
+      "macro_f1": 0.47782515773910894,
+      "weighted_f1": 0.553738711877063,
+      "macro_precision": 0.4892958102635522,
+      "macro_recall": 0.4773085585585585
+    },
+    {
+      "config": "GMML_full",
+      "accuracy": 0.5555555555555556,
+      "balanced_accuracy": 0.473292042042042,
+      "macro_f1": 0.47158482434373783,
+      "weighted_f1": 0.5483424119530514,
+      "macro_precision": 0.4788821138211382,
+      "macro_recall": 0.473292042042042
+    },
+    {
+      "config": "GMML_full_OGM_GE",
+      "accuracy": 0.5608465608465608,
+      "balanced_accuracy": 0.4773085585585585,
+      "macro_f1": 0.47782515773910894,
+      "weighted_f1": 0.553738711877063,
+      "macro_precision": 0.4892958102635522,
+      "macro_recall": 0.4773085585585585
+    }
+  ],
+  "per_class_f1": [
+    {
+      "class": "control",
+      "GMML_full": 0.41025641025641024,
+      "GMML_full_OGM_GE": 0.41975308641975306,
+      "GradModOnly": 0.41025641025641024,
+      "GradMod_OGM_GE": 0.41975308641975306,
+      "Vanilla_NoGMML": 0.4578313253012048
+    },
+    {
+      "class": "CBFB_MYH11",
+      "GMML_full": 0.34210526315789475,
+      "GMML_full_OGM_GE": 0.3287671232876712,
+      "GradModOnly": 0.34210526315789475,
+      "GradMod_OGM_GE": 0.3287671232876712,
+      "Vanilla_NoGMML": 0.3783783783783784
+    },
+    {
+      "class": "NPM1",
+      "GMML_full": 0.2916666666666667,
+      "GMML_full_OGM_GE": 0.3157894736842105,
+      "GradModOnly": 0.2916666666666667,
+      "GradMod_OGM_GE": 0.3157894736842105,
+      "Vanilla_NoGMML": 0.3157894736842105
+    },
+    {
+      "class": "RUNX1_RUNX1T1",
+      "GMML_full": 0.34615384615384615,
+      "GMML_full_OGM_GE": 0.3492063492063492,
+      "GradModOnly": 0.34615384615384615,
+      "GradMod_OGM_GE": 0.3492063492063492,
+      "Vanilla_NoGMML": 0.4262295081967213
+    },
+    {
+      "class": "PML_RARA",
+      "GMML_full": 0.967741935483871,
+      "GMML_full_OGM_GE": 0.975609756097561,
+      "GradModOnly": 0.967741935483871,
+      "GradMod_OGM_GE": 0.975609756097561,
+      "Vanilla_NoGMML": 0.9836065573770492
+    }
+  ],
+  "ge_scale_sweep": [
+    {
+      "ge_base_scale": 0.01,
+      "accuracy": 0.5502645502645502,
+      "balanced_accuracy": 0.467042042042042,
+      "macro_f1": 0.469837170640614,
+      "weighted_f1": 0.5442289652988567
+    },
+    {
+      "ge_base_scale": 0.03,
+      "accuracy": 0.5396825396825397,
+      "balanced_accuracy": 0.4538475975975976,
+      "macro_f1": 0.4539267266909543,
+      "weighted_f1": 0.5327055124018173
+    },
+    {
+      "ge_base_scale": 0.05,
+      "accuracy": 0.5608465608465608,
+      "balanced_accuracy": 0.4773085585585585,
+      "macro_f1": 0.47782515773910894,
+      "weighted_f1": 0.553738711877063
+    },
+    {
+      "ge_base_scale": 0.1,
+      "accuracy": 0.5555555555555556,
+      "balanced_accuracy": 0.4735923423423424,
+      "macro_f1": 0.47462340756307386,
+      "weighted_f1": 0.5494056210725934
+    },
+    {
+      "ge_base_scale": 0.2,
+      "accuracy": 0.582010582010582,
+      "balanced_accuracy": 0.5009196696696697,
+      "macro_f1": 0.5034917233438609,
+      "weighted_f1": 0.5767784295575253
+    }
+  ],
+  "n_patients": 189,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

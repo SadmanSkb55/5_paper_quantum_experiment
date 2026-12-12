@@ -1,0 +1,96 @@
+{
+  "main_results": [
+    {
+      "circuit": "ZeroPad",
+      "modality": "both",
+      "accuracy": 0.31216931216931215,
+      "balanced_accuracy": 0.2587987987987988,
+      "macro_f1": 0.25146336075361864,
+      "weighted_f1": 0.2984830147808186,
+      "n_params": 29
+    },
+    {
+      "circuit": "ZeroPad",
+      "modality": "image_only",
+      "accuracy": 0.2222222222222222,
+      "balanced_accuracy": 0.1890653153153153,
+      "macro_f1": 0.1706793743890518,
+      "weighted_f1": 0.20208795585139672,
+      "n_params": 29
+    },
+    {
+      "circuit": "ZeroPad",
+      "modality": "clinical_only",
+      "accuracy": 0.1693121693121693,
+      "balanced_accuracy": 0.1683220720720721,
+      "macro_f1": 0.17571059595526856,
+      "weighted_f1": 0.17853810227247086,
+      "n_params": 29
+    },
+    {
+      "circuit": "NoOpGate",
+      "modality": "both",
+      "accuracy": 0.31216931216931215,
+      "balanced_accuracy": 0.2587987987987988,
+      "macro_f1": 0.25146336075361864,
+      "weighted_f1": 0.2984830147808186,
+      "n_params": 29
+    },
+    {
+      "circuit": "NoOpGate",
+      "modality": "image_only",
+      "accuracy": 0.19047619047619047,
+      "balanced_accuracy": 0.20694444444444446,
+      "macro_f1": 0.10796288602686607,
+      "weighted_f1": 0.09772203208015422,
+      "n_params": 29
+    },
+    {
+      "circuit": "NoOpGate",
+      "modality": "clinical_only",
+      "accuracy": 0.19047619047619047,
+      "balanced_accuracy": 0.21903153153153151,
+      "macro_f1": 0.14046948356807512,
+      "weighted_f1": 0.11854974645048422,
+      "n_params": 29
+    }
+  ],
+  "robustness_degradation": [
+    {
+      "circuit": "ZeroPad",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.25146336075361864,
+      "missing_macro_f1": 0.1706793743890518,
+      "complete_minus_missing": 0.08078398636456682
+    },
+    {
+      "circuit": "ZeroPad",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.25146336075361864,
+      "missing_macro_f1": 0.17571059595526856,
+      "complete_minus_missing": 0.07575276479835008
+    },
+    {
+      "circuit": "NoOpGate",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.25146336075361864,
+      "missing_macro_f1": 0.10796288602686607,
+      "complete_minus_missing": 0.14350047472675256
+    },
+    {
+      "circuit": "NoOpGate",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.25146336075361864,
+      "missing_macro_f1": 0.14046948356807512,
+      "complete_minus_missing": 0.11099387718554352
+    }
+  ],
+  "n_patients": 189,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "best_tau_config": "ANGA_tau0.4",
+  "main_results": [
+    {
+      "config": "DropoutFusion_NoAlign",
+      "modality": "both",
+      "accuracy": 0.5502645502645502,
+      "balanced_accuracy": 0.46009759759759755,
+      "macro_f1": 0.45651546695449136,
+      "weighted_f1": 0.5374595869369388
+    },
+    {
+      "config": "DropoutFusion_NoAlign",
+      "modality": "image_only",
+      "accuracy": 0.5132275132275133,
+      "balanced_accuracy": 0.43330330330330324,
+      "macro_f1": 0.42965371663682606,
+      "weighted_f1": 0.5057937050606934
+    },
+    {
+      "config": "DropoutFusion_NoAlign",
+      "modality": "clinical_only",
+      "accuracy": 0.5661375661375662,
+      "balanced_accuracy": 0.4663475975975976,
+      "macro_f1": 0.4436882432273503,
+      "weighted_f1": 0.5423486393538021
+    },
+    {
+      "config": "ANGA_tau0.1",
+      "modality": "both",
+      "accuracy": 0.5767195767195767,
+      "balanced_accuracy": 0.4911974474474475,
+      "macro_f1": 0.4888748476205542,
+      "weighted_f1": 0.5677697078634444
+    },
+    {
+      "config": "ANGA_tau0.1",
+      "modality": "image_only",
+      "accuracy": 0.455026455026455,
+      "balanced_accuracy": 0.36646396396396397,
+      "macro_f1": 0.34912635200036923,
+      "weighted_f1": 0.4423678579135976
+    },
+    {
+      "config": "ANGA_tau0.1",
+      "modality": "clinical_only",
+      "accuracy": 0.5396825396825397,
+      "balanced_accuracy": 0.44300300300300305,
+      "macro_f1": 0.4178664369866806,
+      "weighted_f1": 0.5171762935489903
+    },
+    {
+      "config": "ANGA_tau0.2",
+      "modality": "both",
+      "accuracy": 0.5767195767195767,
+      "balanced_accuracy": 0.4958145645645645,
+      "macro_f1": 0.49308344306650154,
+      "weighted_f1": 0.5648025771791683
+    },
+    {
+      "config": "ANGA_tau0.2",
+      "modality": "image_only",
+      "accuracy": 0.48148148148148145,
+      "balanced_accuracy": 0.4070870870870871,
+      "macro_f1": 0.3992399827125598,
+      "weighted_f1": 0.47734950725898917
+    },
+    {
+      "config": "ANGA_tau0.2",
+      "modality": "clinical_only",
+      "accuracy": 0.5661375661375662,
+      "balanced_accuracy": 0.46649774774774777,
+      "macro_f1": 0.43987954760059367,
+      "weighted_f1": 0.5387275227161369
+    },
+    {
+      "config": "ANGA_tau0.4",
+      "modality": "both",
+      "accuracy": 0.5925925925925926,
+      "balanced_accuracy": 0.509253003003003,
+      "macro_f1": 0.5067894211052105,
+      "weighted_f1": 0.580988175474391
+    },
+    {
+      "config": "ANGA_tau0.4",
+      "modality": "image_only",
+      "accuracy": 0.4497354497354497,
+      "balanced_accuracy": 0.36896396396396397,
+      "macro_f1": 0.344281535275844,
+      "weighted_f1": 0.4307453322568203
+    },
+    {
+      "config": "ANGA_tau0.4",
+      "modality": "clinical_only",
+      "accuracy": 0.5767195767195767,
+      "balanced_accuracy": 0.4783033033033034,
+      "macro_f1": 0.4525330234174648,
+      "weighted_f1": 0.5503077734925158
+    }
+  ],
+  "robustness_degradation": [
+    {
+      "config": "DropoutFusion_NoAlign",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.45651546695449136,
+      "missing_macro_f1": 0.42965371663682606,
+      "complete_minus_missing": 0.0268617503176653
+    },
+    {
+      "config": "DropoutFusion_NoAlign",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.45651546695449136,
+      "missing_macro_f1": 0.4436882432273503,
+      "complete_minus_missing": 0.012827223727141068
+    },
+    {
+      "config": "ANGA_tau0.1",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.4888748476205542,
+      "missing_macro_f1": 0.34912635200036923,
+      "complete_minus_missing": 0.139748495620185
+    },
+    {
+      "config": "ANGA_tau0.1",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.4888748476205542,
+      "missing_macro_f1": 0.4178664369866806,
+      "complete_minus_missing": 0.07100841063387364
+    },
+    {
+      "config": "ANGA_tau0.2",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.49308344306650154,
+      "missing_macro_f1": 0.3992399827125598,
+      "complete_minus_missing": 0.09384346035394175
+    },
+    {
+      "config": "ANGA_tau0.2",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.49308344306650154,
+      "missing_macro_f1": 0.43987954760059367,
+      "complete_minus_missing": 0.05320389546590787
+    },
+    {
+      "config": "ANGA_tau0.4",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.5067894211052105,
+      "missing_macro_f1": 0.344281535275844,
+      "complete_minus_missing": 0.16250788582936654
+    },
+    {
+      "config": "ANGA_tau0.4",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.5067894211052105,
+      "missing_macro_f1": 0.4525330234174648,
+      "complete_minus_missing": 0.054256397687745705
+    }
+  ],
+  "n_patients": 189,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

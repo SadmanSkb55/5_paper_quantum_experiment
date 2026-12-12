@@ -1,0 +1,122 @@
+{
+  "best_config": {
+    "n_qubits": 5,
+    "step_k": 1
+  },
+  "qubit_sweep": [
+    {
+      "n_qubits": 4,
+      "step_k": 1,
+      "accuracy": 0.4021164021164021,
+      "balanced_accuracy": 0.30949324324324323,
+      "macro_f1": 0.2914109563153078,
+      "weighted_f1": 0.3661180154568344,
+      "n_params": 61
+    },
+    {
+      "n_qubits": 4,
+      "step_k": 2,
+      "accuracy": 0.4603174603174603,
+      "balanced_accuracy": 0.37319819819819816,
+      "macro_f1": 0.3593713955217715,
+      "weighted_f1": 0.4236415913322465,
+      "n_params": 61
+    },
+    {
+      "n_qubits": 5,
+      "step_k": 1,
+      "accuracy": 0.4973544973544973,
+      "balanced_accuracy": 0.4116591591591591,
+      "macro_f1": 0.39328117002109364,
+      "weighted_f1": 0.4607185443344163,
+      "n_params": 75
+    },
+    {
+      "n_qubits": 5,
+      "step_k": 2,
+      "accuracy": 0.455026455026455,
+      "balanced_accuracy": 0.3727102102102102,
+      "macro_f1": 0.3568740298248495,
+      "weighted_f1": 0.41454395552756207,
+      "n_params": 75
+    },
+    {
+      "n_qubits": 6,
+      "step_k": 1,
+      "accuracy": 0.455026455026455,
+      "balanced_accuracy": 0.3716704204204205,
+      "macro_f1": 0.3548396250122738,
+      "weighted_f1": 0.4189731453961999,
+      "n_params": 89
+    },
+    {
+      "n_qubits": 6,
+      "step_k": 2,
+      "accuracy": 0.4497354497354497,
+      "balanced_accuracy": 0.35322072072072075,
+      "macro_f1": 0.3299319394177241,
+      "weighted_f1": 0.40033054651726435,
+      "n_params": 89
+    }
+  ],
+  "vs_references": [
+    {
+      "source": "QCMFM_best (n_qubits=5, step_k=1)",
+      "accuracy": 0.4973544973544973,
+      "balanced_accuracy": 0.4116591591591591,
+      "macro_f1": 0.39328117002109364,
+      "weighted_f1": 0.4607185443344163,
+      "macro_precision": 0.4035479013739883,
+      "macro_recall": 0.4116591591591591
+    },
+    {
+      "source": "Classical_concat_LR_16D (this notebook)",
+      "accuracy": 0.6931216931216931,
+      "balanced_accuracy": 0.6408295795795796,
+      "macro_f1": 0.6410615044762237,
+      "weighted_f1": 0.6920840384623664,
+      "macro_precision": 0.642204019447766,
+      "macro_recall": 0.6408295795795796
+    },
+    {
+      "source": "QCMM_ccry_4D (earlier notebook, external)",
+      "accuracy": NaN,
+      "balanced_accuracy": NaN,
+      "macro_f1": 0.386,
+      "weighted_f1": NaN,
+      "macro_precision": NaN,
+      "macro_recall": NaN
+    }
+  ],
+  "noise_robustness": [
+    {
+      "noise_p": 0.0,
+      "accuracy": 0.582010582010582,
+      "balanced_accuracy": 0.49712462462462464,
+      "macro_f1": 0.4840556713810254,
+      "weighted_f1": 0.5502007290839883
+    },
+    {
+      "noise_p": 0.01,
+      "accuracy": 0.5873015873015873,
+      "balanced_accuracy": 0.5026801801801801,
+      "macro_f1": 0.4893508014812583,
+      "weighted_f1": 0.5547101633797951
+    },
+    {
+      "noise_p": 0.1,
+      "accuracy": 0.5873015873015873,
+      "balanced_accuracy": 0.5026801801801801,
+      "macro_f1": 0.48932344942456263,
+      "weighted_f1": 0.5554754675293037
+    }
+  ],
+  "n_patients": 189,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}
