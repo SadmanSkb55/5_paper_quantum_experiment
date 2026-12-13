@@ -5,8 +5,10 @@
 RUNX1_RUNX1T1, PML_RARA). Image modality = ResNet18 embeddings of bone-marrow cell images;
 clinical modality = 14 blood-count/demographic features.
 
-**Scope:** This batch tested 9 papers' core ideas (5 "main" + Priority-0 gap-check + 4 "follow-up")
-against our own fusion pipeline, across two representation scales:
+**Scope:** The initial exploration batch tested 9 papers' core ideas (5 "main" + Priority-0
+gap-check + 4 "follow-up") against our fusion pipeline across two representation scales. Later
+matched-rigor, calibration, and gated-MoE experiments are documented in §7–8.
+
 - **Toy scale** ("4-D squeezed"): 2-D image PCA + 2-D clinical PCA → fed to small quantum circuits
   (2 qubits/modality).
 - **Real scale** ("16-D" / "512-D+14-D full"): the actual trained ResNet18 image expert + raw
@@ -117,10 +119,95 @@ complete-modality minority-class fix, not a missing-modality robustness fix — 
 negative results for their respective papers' claims — they need a fix-and-rerun first, or should
 be explicitly labeled "inconclusive (implementation issue suspected)."
 
-## 6. Suggested next step
+## 6. Suggested next step (historical)
 
-Pause new paper exploration. Either (a) write up the solid result (PQFA + ANGA on the real
-pipeline, Priority-0 section) as the main contribution, treating the other 7 methods as a
-documented negative-results appendix, or (b) spend one focused session debugging DPL and mmQFL
-specifically (both show the hallmark near-random-floor signature of a wiring bug, not a weak
-method) before deciding whether they belong in the final writeup at all.
+The original recommendation was to pause new paper exploration and either write up PQFA + ANGA
+on the real pipeline or debug DPL and mmQFL. Subsequent matched-rigor, calibration, and gated-MoE
+experiments below supersede that recommendation for the current project conclusion.
+
+---
+
+## 7. Later comparisons: matched rigor, calibration, and gated MoE
+
+These later runs extend the earlier exploration. The detailed saved outputs are under
+`outputs/rigor_match_pqfa_vs_e4/`, `outputs/rigor_match_v2_k8_ensemble/`,
+`outputs/calibration_vs_classical_control/`, `outputs/gated_moe_mask_aware/`, and
+`outputs/gated_moe_mask_aware_fixed/`.
+
+### 7.1 RigorMatch PQFA vs E4
+
+The first matched-rigor comparison used seven seeds and five patient-level folds. On the complete
+(`both`) condition, the bootstrap point estimate was 76.7% accuracy versus E4's 78.0%; the E4
+reference also fell inside the 95% bootstrap interval. E4's reference was inside our interval in
+every condition/metric comparison, including image-only and clinical-only accuracy and macro-F1.
+There is no statistically supported beat or clean loss in these comparisons: the defensible
+description is **statistically indistinguishable from E4 under matched rigor**, not "better than
+E4."
+
+### 7.2 RigorMatch v2: K=8 and PQFA+ANGA
+
+The v2 notebook tested both K=8 PQFA and K=8 PQFA+ANGA. For the complete condition, the saved
+bootstrap means were 76.7% accuracy / 73.2% macro-F1 for PQFA K=8 and 76.1% / 71.9% for
+PQFA+ANGA, versus E4 references of 78.0% / 74.7%. The bootstrap output reports the E4 and best-E4
+variant references inside the 95% interval in all 12 comparisons (two models across six
+condition/metric rows); neither model beats either reference. Adding ANGA and increasing K did
+not improve the matched-rigor result. **Conclusion: no E4 beat; the matched-rigor evidence
+supports a statistical tie, and further scaling this architecture family is not currently
+justified.**
+
+### 7.3 Calibration against a classical control
+
+The classical control outperformed the quantum-augmented model on accuracy in all three
+conditions:
+
+| Condition | Classical accuracy | Quantum accuracy | Classical ECE | Quantum ECE | Quantum better calibrated? |
+|---|---:|---:|---:|---:|---|
+| Both | 78.3% | 74.6% | 0.045 | 0.051 | No |
+| Image-only | 73.0% | 70.4% | 0.070 | 0.048 | No |
+| Clinical-only | 66.7% | 65.1% | 0.132 | 0.092 | No |
+
+Although quantum ECE is lower in the two single-modality conditions, its Brier score is worse in
+all three conditions, and the saved `quantum_better_calibrated` field is `False` everywhere.
+Accordingly, the proposed calibration advantage did not materialize: **the classical control is
+the stronger overall model in this comparison.**
+
+### 7.4 Gated MoE: unresolved image-expert failure
+
+The original mask-aware/mask-blind run routed toward the image expert under image-only input
+(image gate weight about 0.91 / 0.96), but both image-only models collapsed to 19.0% accuracy and
+0.064 macro-F1. This is not a trustworthy performance result: the router responds to the modality
+mask, while the image expert's classification output appears unusable.
+
+The fixed follow-up remains broken, with additional evidence of a modality-path issue:
+
+| Router | Both accuracy / macro-F1 | Clinical-only accuracy / macro-F1 | Image-only accuracy / macro-F1 |
+|---|---:|---:|---:|
+| Mask-aware | 67.7% / 0.590 | 67.7% / 0.590 | 19.0% / 0.064 |
+| Mask-blind | 67.2% / 0.592 | 67.2% / 0.592 | 21.7% / 0.111 |
+
+For both routers, the `both` and `clinical_only` metrics are exactly identical and the
+complete-minus-clinical-only degradation is exactly zero. Yet the image gate weight rises to
+about 0.95 for mask-aware and 0.90 for mask-blind under image-only input, where classification
+still collapses. This suggests the routing decision is being made but does not establish that the
+image expert contributes a valid signal. A likely failure point is the 8-qubit image expert or
+how its output is combined with the clinical expert; this has not been isolated, so the specific
+cause remains unconfirmed. **Do not cite these runs as evidence for or against gated MoE. Stop
+iterating on this path unless a focused image-expert diagnosis is warranted.**
+
+## 8. Current overall verdict
+
+- **No clean beat over E4 or the classical control was established.**
+- **Best defensible comparison claim:** PQFA under matched rigor is statistically
+  indistinguishable from E4; the K=8/PQFA+ANGA follow-up does not improve that result.
+- **Calibration claim:** not supported. The classical control wins on accuracy in every condition,
+  and quantum calibration is not better overall.
+- **Gated-MoE claim:** inconclusive because the image-only expert collapses and the fixed run
+  produces identical complete/clinical-only results. Do not trust or over-interpret it.
+- **Earlier Priority-0 result:** PQFA/ANGA gains on the real-scale pipeline remain a useful
+  within-project finding, but they do not amount to a demonstrated win against the mature E4
+  reference under matched rigor.
+
+The final write-up should report the real-scale PQFA/ANGA result with its scope, state the
+matched-rigor E4 tie plainly, present the classical-control comparison as a negative result, and
+exclude the broken gated-MoE runs from performance claims. No new gated-MoE tuning is recommended
+without a targeted diagnosis of the image expert and combination head.

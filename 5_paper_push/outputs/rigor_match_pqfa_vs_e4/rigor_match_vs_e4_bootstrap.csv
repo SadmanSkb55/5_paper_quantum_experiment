@@ -1,0 +1,7 @@
+condition,metric,ours_mean,ours_ci_low,ours_ci_high,e4_reference,e4_inside_our_ci,e4_best_variant_reference,e4_best_inside_our_ci,we_beat_e4,we_beat_e4_best_variant
+both,accuracy,76.70767195767195,70.8994708994709,82.01058201058201,78.0,True,78.76,True,False,False
+both,macro_f1,72.75412273092059,66.0138685171038,79.26136685522354,74.7,True,75.6,True,False,False
+image_only,accuracy,69.21137566137567,62.96296296296296,74.60317460317461,72.18,True,73.54,True,False,False
+image_only,macro_f1,64.88222907836337,58.08593661028757,71.36729838939739,67.93,True,69.58,True,False,False
+clinical_only,accuracy,64.64920634920635,58.730158730158735,70.37037037037037,65.91,True,66.36,True,False,False
+clinical_only,macro_f1,57.685799786098194,51.149168702991894,64.42870586793063,58.36,True,59.35,True,False,False

@@ -1,0 +1,154 @@
+{
+  "pooled_results": [
+    {
+      "router": "MaskAware",
+      "condition": "both",
+      "accuracy": 0.6772486772486772,
+      "macro_f1": 0.5901562401568862
+    },
+    {
+      "router": "MaskAware",
+      "condition": "clinical_only",
+      "accuracy": 0.6772486772486772,
+      "macro_f1": 0.5901562401568862
+    },
+    {
+      "router": "MaskAware",
+      "condition": "image_only",
+      "accuracy": 0.19047619047619047,
+      "macro_f1": 0.064
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "both",
+      "accuracy": 0.671957671957672,
+      "macro_f1": 0.5920935268560777
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "clinical_only",
+      "accuracy": 0.671957671957672,
+      "macro_f1": 0.5920935268560777
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "image_only",
+      "accuracy": 0.21693121693121692,
+      "macro_f1": 0.111011677398232
+    }
+  ],
+  "gate_weight_summary": [
+    {
+      "router": "MaskAware",
+      "condition": "both",
+      "gate_w_img": 0.001036779856856031,
+      "gate_w_clin": 0.9989632214818682
+    },
+    {
+      "router": "MaskAware",
+      "condition": "clinical_only",
+      "gate_w_img": 0.008348673472462945,
+      "gate_w_clin": 0.991651325716228
+    },
+    {
+      "router": "MaskAware",
+      "condition": "image_only",
+      "gate_w_img": 0.9484378033214145,
+      "gate_w_clin": 0.0515621945493708
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "both",
+      "gate_w_img": 0.0044103793939390765,
+      "gate_w_clin": 0.995589617005101
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "clinical_only",
+      "gate_w_img": 1.605758525822253e-05,
+      "gate_w_clin": 0.9999839469238564
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "image_only",
+      "gate_w_img": 0.8968200519193141,
+      "gate_w_clin": 0.10317995165563237
+    }
+  ],
+  "robustness_degradation": [
+    {
+      "router": "MaskAware",
+      "metric": "accuracy",
+      "missing_modality": "image_only",
+      "complete": 0.6772486772486772,
+      "missing": 0.19047619047619047,
+      "complete_minus_missing": 0.48677248677248675
+    },
+    {
+      "router": "MaskAware",
+      "metric": "accuracy",
+      "missing_modality": "clinical_only",
+      "complete": 0.6772486772486772,
+      "missing": 0.6772486772486772,
+      "complete_minus_missing": 0.0
+    },
+    {
+      "router": "MaskAware",
+      "metric": "macro_f1",
+      "missing_modality": "image_only",
+      "complete": 0.5901562401568862,
+      "missing": 0.064,
+      "complete_minus_missing": 0.5261562401568862
+    },
+    {
+      "router": "MaskAware",
+      "metric": "macro_f1",
+      "missing_modality": "clinical_only",
+      "complete": 0.5901562401568862,
+      "missing": 0.5901562401568862,
+      "complete_minus_missing": 0.0
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "accuracy",
+      "missing_modality": "image_only",
+      "complete": 0.671957671957672,
+      "missing": 0.21693121693121692,
+      "complete_minus_missing": 0.45502645502645506
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "accuracy",
+      "missing_modality": "clinical_only",
+      "complete": 0.671957671957672,
+      "missing": 0.671957671957672,
+      "complete_minus_missing": 0.0
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "macro_f1",
+      "missing_modality": "image_only",
+      "complete": 0.5920935268560777,
+      "missing": 0.111011677398232,
+      "complete_minus_missing": 0.4810818494578457
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "macro_f1",
+      "missing_modality": "clinical_only",
+      "complete": 0.5920935268560777,
+      "missing": 0.5920935268560777,
+      "complete_minus_missing": 0.0
+    }
+  ],
+  "n_patients": 189,
+  "n_seeds": 5,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

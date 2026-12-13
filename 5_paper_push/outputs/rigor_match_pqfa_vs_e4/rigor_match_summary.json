@@ -1,0 +1,147 @@
+{
+  "pooled_mean": [
+    {
+      "condition": "both",
+      "accuracy": 71.20181405895691,
+      "macro_f1": 66.36797543389689,
+      "balanced_accuracy": 66.51512226512226,
+      "ece": 0.10211064213327185,
+      "brier": 0.3925560751196581
+    },
+    {
+      "condition": "image_only",
+      "accuracy": 64.77702191987905,
+      "macro_f1": 59.64123447790447,
+      "balanced_accuracy": 59.86781424281424,
+      "ece": 0.10437393368324564,
+      "brier": 0.4839795015528385
+    },
+    {
+      "condition": "clinical_only",
+      "accuracy": 62.05593348450492,
+      "macro_f1": 54.65568999034173,
+      "balanced_accuracy": 55.33885671385671,
+      "ece": 0.0744563199526382,
+      "brier": 0.481155442398774
+    }
+  ],
+  "pooled_sd": [
+    {
+      "condition": "both",
+      "accuracy": 3.0829984997196793,
+      "macro_f1": 3.841602062149156,
+      "balanced_accuracy": 3.6738558743997936,
+      "ece": 0.03360285256093169,
+      "brier": 0.04290220966188631
+    },
+    {
+      "condition": "image_only",
+      "accuracy": 2.879544144431741,
+      "macro_f1": 3.297086135855618,
+      "balanced_accuracy": 3.2118635256478076,
+      "ece": 0.03295029964360178,
+      "brier": 0.03774470189115349
+    },
+    {
+      "condition": "clinical_only",
+      "accuracy": 1.8759899691596176,
+      "macro_f1": 2.305700571030081,
+      "balanced_accuracy": 2.4751375726529337,
+      "ece": 0.02094018676502776,
+      "brier": 0.022920559084490297
+    }
+  ],
+  "vs_e4_bootstrap": [
+    {
+      "condition": "both",
+      "metric": "accuracy",
+      "ours_mean": 76.70767195767195,
+      "ours_ci_low": 70.8994708994709,
+      "ours_ci_high": 82.01058201058201,
+      "e4_reference": 78.0,
+      "e4_inside_our_ci": true,
+      "e4_best_variant_reference": 78.76,
+      "e4_best_inside_our_ci": true,
+      "we_beat_e4": false,
+      "we_beat_e4_best_variant": false
+    },
+    {
+      "condition": "both",
+      "metric": "macro_f1",
+      "ours_mean": 72.75412273092059,
+      "ours_ci_low": 66.0138685171038,
+      "ours_ci_high": 79.26136685522354,
+      "e4_reference": 74.7,
+      "e4_inside_our_ci": true,
+      "e4_best_variant_reference": 75.6,
+      "e4_best_inside_our_ci": true,
+      "we_beat_e4": false,
+      "we_beat_e4_best_variant": false
+    },
+    {
+      "condition": "image_only",
+      "metric": "accuracy",
+      "ours_mean": 69.21137566137567,
+      "ours_ci_low": 62.96296296296296,
+      "ours_ci_high": 74.60317460317461,
+      "e4_reference": 72.18,
+      "e4_inside_our_ci": true,
+      "e4_best_variant_reference": 73.54,
+      "e4_best_inside_our_ci": true,
+      "we_beat_e4": false,
+      "we_beat_e4_best_variant": false
+    },
+    {
+      "condition": "image_only",
+      "metric": "macro_f1",
+      "ours_mean": 64.88222907836337,
+      "ours_ci_low": 58.08593661028757,
+      "ours_ci_high": 71.36729838939739,
+      "e4_reference": 67.93,
+      "e4_inside_our_ci": true,
+      "e4_best_variant_reference": 69.58,
+      "e4_best_inside_our_ci": true,
+      "we_beat_e4": false,
+      "we_beat_e4_best_variant": false
+    },
+    {
+      "condition": "clinical_only",
+      "metric": "accuracy",
+      "ours_mean": 64.64920634920635,
+      "ours_ci_low": 58.730158730158735,
+      "ours_ci_high": 70.37037037037037,
+      "e4_reference": 65.91,
+      "e4_inside_our_ci": true,
+      "e4_best_variant_reference": 66.36,
+      "e4_best_inside_our_ci": true,
+      "we_beat_e4": false,
+      "we_beat_e4_best_variant": false
+    },
+    {
+      "condition": "clinical_only",
+      "metric": "macro_f1",
+      "ours_mean": 57.685799786098194,
+      "ours_ci_low": 51.149168702991894,
+      "ours_ci_high": 64.42870586793063,
+      "e4_reference": 58.36,
+      "e4_inside_our_ci": true,
+      "e4_best_variant_reference": 59.35,
+      "e4_best_inside_our_ci": true,
+      "we_beat_e4": false,
+      "we_beat_e4_best_variant": false
+    }
+  ],
+  "K_used": [
+    4
+  ],
+  "n_patients": 189,
+  "n_seeds": 7,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "pooled_results": [
+    {
+      "router": "MaskAware",
+      "condition": "both",
+      "accuracy": 0.6613756613756614,
+      "macro_f1": 0.5793483816441188
+    },
+    {
+      "router": "MaskAware",
+      "condition": "clinical_only",
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.5812325051567179
+    },
+    {
+      "router": "MaskAware",
+      "condition": "image_only",
+      "accuracy": 0.19047619047619047,
+      "macro_f1": 0.064
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "both",
+      "accuracy": 0.6402116402116402,
+      "macro_f1": 0.55293555156787
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "clinical_only",
+      "accuracy": 0.6349206349206349,
+      "macro_f1": 0.5464300759652572
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "image_only",
+      "accuracy": 0.19047619047619047,
+      "macro_f1": 0.064
+    }
+  ],
+  "gate_weight_summary": [
+    {
+      "router": "MaskAware",
+      "condition": "both",
+      "gate_w_img": 0.04237623631496123,
+      "gate_w_clin": 0.9576237636100915
+    },
+    {
+      "router": "MaskAware",
+      "condition": "clinical_only",
+      "gate_w_img": 0.038496412900130984,
+      "gate_w_clin": 0.961503586709184
+    },
+    {
+      "router": "MaskAware",
+      "condition": "image_only",
+      "gate_w_img": 0.9070518721520862,
+      "gate_w_clin": 0.09294813042552194
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "both",
+      "gate_w_img": 0.020144637879489412,
+      "gate_w_clin": 0.9798553613916275
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "clinical_only",
+      "gate_w_img": 0.01731796680859849,
+      "gate_w_clin": 0.9826820346413466
+    },
+    {
+      "router": "MaskBlind",
+      "condition": "image_only",
+      "gate_w_img": 0.9567576371172749,
+      "gate_w_clin": 0.043242359371170914
+    }
+  ],
+  "robustness_degradation": [
+    {
+      "router": "MaskAware",
+      "metric": "accuracy",
+      "missing_modality": "image_only",
+      "complete": 0.6613756613756614,
+      "missing": 0.19047619047619047,
+      "complete_minus_missing": 0.47089947089947093
+    },
+    {
+      "router": "MaskAware",
+      "metric": "accuracy",
+      "missing_modality": "clinical_only",
+      "complete": 0.6613756613756614,
+      "missing": 0.6666666666666666,
+      "complete_minus_missing": -0.005291005291005235
+    },
+    {
+      "router": "MaskAware",
+      "metric": "macro_f1",
+      "missing_modality": "image_only",
+      "complete": 0.5793483816441188,
+      "missing": 0.064,
+      "complete_minus_missing": 0.5153483816441189
+    },
+    {
+      "router": "MaskAware",
+      "metric": "macro_f1",
+      "missing_modality": "clinical_only",
+      "complete": 0.5793483816441188,
+      "missing": 0.5812325051567179,
+      "complete_minus_missing": -0.001884123512599034
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "accuracy",
+      "missing_modality": "image_only",
+      "complete": 0.6402116402116402,
+      "missing": 0.19047619047619047,
+      "complete_minus_missing": 0.44973544973544977
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "accuracy",
+      "missing_modality": "clinical_only",
+      "complete": 0.6402116402116402,
+      "missing": 0.6349206349206349,
+      "complete_minus_missing": 0.005291005291005346
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "macro_f1",
+      "missing_modality": "image_only",
+      "complete": 0.55293555156787,
+      "missing": 0.064,
+      "complete_minus_missing": 0.48893555156787
+    },
+    {
+      "router": "MaskBlind",
+      "metric": "macro_f1",
+      "missing_modality": "clinical_only",
+      "complete": 0.55293555156787,
+      "missing": 0.5464300759652572,
+      "complete_minus_missing": 0.006505475602612831
+    }
+  ],
+  "n_patients": 189,
+  "n_seeds": 5,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

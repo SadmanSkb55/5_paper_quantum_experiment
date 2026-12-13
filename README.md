@@ -1,55 +1,73 @@
 # CAMP-Q — Quantum/Hybrid Multimodal Fusion for AML Subtype Classification
 
-Exploration of quantum and hybrid-classical fusion/augmentation methods on a 5-class AML
-(acute myeloid leukemia) subtype classification task, fusing bone-marrow cell imaging
-(ResNet18 embeddings) with clinical/blood-count features. Each notebook re-implements the core
-idea of one published paper, tests it against our own fusion pipeline, and reports a controlled
-comparison against a matched classical/no-augmentation baseline.
+This project compares quantum and hybrid-classical fusion methods for five-class AML subtype
+classification. It combines bone-marrow cell image features (ResNet18 embeddings) with clinical
+blood-count/demographic features. Experiments include patient-level cross-validation, missing-
+modality tests, calibration checks, and matched comparisons against classical controls and the
+published E4 reference.
 
-Full results write-up: `reports/CAMP-Q_Quantum_Exploration_Results_Summary.md`
+The consolidated interpretation and current verdicts are in
+[CAMP-Q_Quantum_Exploration_Results_Summary.md](CAMP-Q_Quantum_Exploration_Results_Summary.md).
 
-## Notebooks
+## Experiment notebooks
 
-| Notebook | What it does |
+Run notebooks from the `5_paper_push` directory so their relative data/output paths resolve.
+
+| Notebook | Experiment |
 |---|---|
-| `AML_5Class_PQFA_Quantum_Augmentation.ipynb` | Augments a classical fused image+clinical vector with K parallel shallow quantum circuits, compared against no-augmentation and a width-matched classical MLP baseline |
-| `AML_5Class_QCMM_BitwiseFusion.ipynb` | Replaces late fusion with a trainable bit-wise quantum evidence-fusion gate, compared against two alternative entanglement topologies and plain classical concatenation |
-| `AML_5Class_GMML_GradientModulation.ipynb` | Applies tanh-based per-modality gradient modulation plus a parameter-drift constraint to counter image/clinical modality imbalance during training |
-| `AML_5Class_ANGA_AnchorAlignment.ipynb` | Trains a random-modality-dropout fusion model and aligns single-modality gradients toward a complete-modality anchor gradient to stabilize learning |
-| `AML_5Class_QEMFN_KernelAttention.ipynb` | Fuses modalities via a quantum state-overlap (swap-test) attention mechanism, compared against classical dot-product attention and plain concatenation |
-| `AML_5Class_PQFA_ANGA_on_Exp4.ipynb` | **Priority-0 gap check:** re-runs PQFA and ANGA on the real, high-capacity fusion pipeline (full ResNet18 expert + full clinical expert + tuned late fusion) instead of the squeezed toy representation |
-| `AML_5Class_OGM_GE_Fix.ipynb` | Re-tests gradient modulation with the original paper's Gaussian-noise "Generalization Enhancement" term added back in, to check if that was missing from the GMML run |
-| `AML_5Class_DPL_DecoupledPrototypes.ipynb` | Non-gradient alternative: missing-case-aware, modality-decomposed class prototypes trained with an ArcFace-style margin loss |
-| `AML_5Class_QCMFM_TwoStageFusion.ipynb` | A two-stage entangled quantum fusion circuit (qubit-count and entanglement-stride sweep) run on the richer 16-D fused representation |
-| `AML_5Class_mmQFL_NoOpGate.ipynb` | Tests skipping entangling gates for a missing modality (structural no-op) instead of zero-padding it, as a more principled missing-modality mechanism |
+| `notebooks/AML_5Class_PQFA_Quantum_Augmentation.ipynb` | Quantum feature augmentation versus no-augmentation and a width-matched classical MLP |
+| `notebooks/AML_5Class_QCMM_BitwiseFusion.ipynb` | Bit-wise quantum evidence-fusion gate versus circuit variants and classical concatenation |
+| `notebooks/AML_5Class_GMML_GradientModulation.ipynb` | Gradient modulation and parameter-drift constraint |
+| `notebooks/AML_5Class_ANGA_AnchorAlignment.ipynb` | Missing-modality dropout and anchor-gradient alignment |
+| `notebooks/AML_5Class_QEMFN_KernelAttention.ipynb` | Quantum state-overlap attention versus classical attention and concatenation |
+| `notebooks/AML_5Class_PQFA_ANGA_on_Exp4.ipynb` | Priority-0 check of PQFA/ANGA on the higher-capacity Exp. 4 fusion pipeline |
+| `notebooks/AML_5Class_OGM_GE_Fix.ipynb` | GMML follow-up adding the original OGM Gaussian-noise term |
+| `notebooks/AML_5Class_DPL_DecoupledPrototypes.ipynb` | Missing-case-aware, modality-decomposed prototypes with ArcFace-style loss |
+| `notebooks/AML_5Class_QCMFM_TwoStageFusion.ipynb` | Two-stage entangled quantum fusion with a qubit-count sweep |
+| `notebooks/AML_5Class_mmQFL_NoOpGate.ipynb` | Skipping entangling gates for absent modalities versus zero-padding |
+| `notebooks/AML_5Class_RigorMatch_PQFA_vs_E4.ipynb` | Matched-rigor PQFA comparison against E4, with bootstrap confidence intervals |
+| `notebooks/AML_5Class_Calibration_vs_ClassicalControl.ipynb` | Quantum-augmented model versus classical control on accuracy and calibration |
+| `notebooks/AML_5Class_GatedMoE_MaskAwareRouting.ipynb` | Mask-aware versus mask-blind gated mixture-of-experts routing |
+| `notebooks/AML_5Class_GatedMoE_Fixed.ipynb` | Follow-up gated-MoE implementation/fix experiment |
+| `notebooks/AML_5Class_RigorMatch_v2_K8_Ensemble.ipynb` | K=8 PQFA and PQFA+ANGA matched-rigor E4 comparison |
+| `AML_5Class_Compact_E4_Normalization_Ablation_Kaggle.ipynb` | Companion E4 normalization-ablation notebook |
 
-## File structure
+## Generated results
 
-```
-5_paper_push
-├── data              # raw dataset (not versioned — see data/ for source)
-├── data_cache        # cached ResNet18 embeddings + patient index, built on first notebook run
-├── notebooks         # all 10 experiment notebooks (see table above)
-├── outputs           # per-notebook results: CSVs + a summary.json for each run
-│   ├── anga/ dpl/ gmml/ mmqfl/ ogm_ge_fix/ pqfa/ priority0/ qcmfm/ qcmm/ qemfn/
-└── reports
-    ├── AML_5Class_Results_Analysis.ipynb   # loads outputs/*, produces the tables/plots below
-    └── generated
-        ├── tables/            # per-method CSVs copied/reshaped for reporting
-        ├── comparison_*.png   # cross-method bar charts (accuracy, macro-F1, etc.)
-        ├── gmml_*.png, pqfa_*.png, qcmm_*.png   # method-specific diagnostic plots
-        └── consolidated_main_results.csv        # single table, every method, same columns
-```
+- `data_cache/`: reusable patient index and ResNet18 embeddings, created by the initial feature
+  extraction run.
+- `outputs/`: per-experiment raw results, summaries, predictions, and diagnostic tables:
+  `anga/`, `calibration_vs_classical_control/`, `dpl/`, `gated_moe_mask_aware/`,
+  `gated_moe_mask_aware_fixed/`, `gmml/`, `mmqfl/`, `ogm_ge_fix/`, `pqfa/`, `priority0/`,
+  `qcmfm/`, `qcmm/`, `qemfn/`, `rigor_match_pqfa_vs_e4/`, and
+  `rigor_match_v2_k8_ensemble/`.
+- Newer comparison outputs include:
 
-## Getting results
+  | Output folder | Generated artifacts |
+  |---|---|
+  | `outputs/rigor_match_pqfa_vs_e4/` | `rigor_match_summary.json`, pooled seed summaries, optimizer budget, predictions, and `rigor_match_vs_e4_bootstrap.csv` |
+  | `outputs/rigor_match_v2_k8_ensemble/` | `v2_summary.json`, pooled seed summaries, optimizer budget, predictions, and `v2_vs_e4_bootstrap.csv` |
+  | `outputs/calibration_vs_classical_control/` | Pooled/head-to-head results, predictions, reliability-diagram data, robustness degradation, and `calibration_summary.json` |
+  | `outputs/gated_moe_mask_aware/` | Pooled results, predictions, gate-weight summary, robustness degradation, and `gated_moe_summary.json` |
+  | `outputs/gated_moe_mask_aware_fixed/` | Fixed-run pooled results, predictions, gate-weight summary, robustness degradation, and `gated_moe_fixed_summary.json` |
+- `reports/generated/`: consolidated result CSVs, reshaped tables, cross-method metric plots,
+  and method-specific diagnostic plots. The current generated set includes accuracy,
+  balanced-accuracy, macro-F1, and weighted-F1 comparisons; GMML sweeps; PQFA missing-modality
+  results; and QCMM-versus-Exp. 4 comparisons.
+- `reports/AML_5Class_Results_Analysis.ipynb`: analysis notebook for consolidating and plotting
+  the experiment outputs.
 
-1. Run `AML_5Class_PQFA_Quantum_Augmentation.ipynb` first — it builds `data_cache/` (ResNet18
-   embeddings + patient index), which every other notebook reuses.
-2. Run the remaining notebooks in any order (see the results summary's recommended run order if
-   runtime matters — `mmQFL` and `QEMFN` are the slowest).
-3. Each notebook writes its own `outputs/<name>/*.csv` + `*_summary.json` — these are the raw
-   per-method numbers.
-4. Run `reports/AML_5Class_Results_Analysis.ipynb` to pull every `outputs/*/summary.json` into
-   `reports/generated/consolidated_main_results.csv` and the comparison plots.
-5. For the narrative verdict on every method (what worked, what didn't, what's still unverified),
-   read `reports/CAMP-Q_Quantum_Exploration_Results_Summary.md`.
+The final interpretation should distinguish valid negative results from runs flagged as broken or
+inconclusive. In particular, do not treat the gated-MoE image-only results as a valid model
+comparison until the image expert is repaired and re-evaluated.
+
+## Reproducing the results
+
+1. Start with `notebooks/AML_5Class_PQFA_Quantum_Augmentation.ipynb` to create/cache the image
+   embeddings and patient index.
+2. Run the experiment notebooks from this directory. The heavier experiments may take longer;
+   each notebook writes its tables and JSON summary to its corresponding `outputs/` folder.
+3. Run `reports/AML_5Class_Results_Analysis.ipynb` to refresh the consolidated results and plots
+   under `reports/generated/`.
+4. Review [CAMP-Q_Quantum_Exploration_Results_Summary.md](CAMP-Q_Quantum_Exploration_Results_Summary.md)
+   for the evidence, caveats, and current project-wide verdict.

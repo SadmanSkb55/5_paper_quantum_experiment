@@ -1,0 +1,175 @@
+{
+  "pooled_results": [
+    {
+      "model": "ClassicalControl",
+      "condition": "both",
+      "accuracy": 0.783068783068783,
+      "macro_f1": 0.7477222103069288,
+      "ece": 0.044626692492027574,
+      "brier": 0.3016947257300486,
+      "mean_confidence": 0.7627231491504296
+    },
+    {
+      "model": "ClassicalControl",
+      "condition": "clinical_only",
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.593969181033775,
+      "ece": 0.1319072459653218,
+      "brier": 0.4479812084995006,
+      "mean_confidence": 0.5435993318783013
+    },
+    {
+      "model": "ClassicalControl",
+      "condition": "image_only",
+      "accuracy": 0.7301587301587301,
+      "macro_f1": 0.6931579203705469,
+      "ece": 0.07034408280893606,
+      "brier": 0.38591408669787314,
+      "mean_confidence": 0.6780898258794981
+    },
+    {
+      "model": "QuantumAugmented",
+      "condition": "both",
+      "accuracy": 0.746031746031746,
+      "macro_f1": 0.70108769696742,
+      "ece": 0.050942097338831094,
+      "brier": 0.33680017118744887,
+      "mean_confidence": 0.7390461730310665
+    },
+    {
+      "model": "QuantumAugmented",
+      "condition": "clinical_only",
+      "accuracy": 0.6507936507936508,
+      "macro_f1": 0.586423607101578,
+      "ece": 0.09247398912423128,
+      "brier": 0.45117917504226623,
+      "mean_confidence": 0.5662472204420868
+    },
+    {
+      "model": "QuantumAugmented",
+      "condition": "image_only",
+      "accuracy": 0.7037037037037037,
+      "macro_f1": 0.6633315683575135,
+      "ece": 0.04839284485459415,
+      "brier": 0.4169809737307669,
+      "mean_confidence": 0.6690053323970651
+    }
+  ],
+  "head_to_head": [
+    {
+      "condition": "both",
+      "accuracy_classical": 0.783068783068783,
+      "accuracy_quantum": 0.746031746031746,
+      "accuracy_delta": -0.03703703703703698,
+      "ece_classical": 0.044626692492027574,
+      "ece_quantum": 0.050942097338831094,
+      "ece_delta_lower_is_better": 0.00631540484680352,
+      "brier_classical": 0.3016947257300486,
+      "brier_quantum": 0.33680017118744887,
+      "brier_delta_lower_is_better": 0.0351054454574003,
+      "quantum_better_calibrated": false
+    },
+    {
+      "condition": "image_only",
+      "accuracy_classical": 0.7301587301587301,
+      "accuracy_quantum": 0.7037037037037037,
+      "accuracy_delta": -0.026455026455026398,
+      "ece_classical": 0.07034408280893606,
+      "ece_quantum": 0.04839284485459415,
+      "ece_delta_lower_is_better": -0.02195123795434191,
+      "brier_classical": 0.38591408669787314,
+      "brier_quantum": 0.4169809737307669,
+      "brier_delta_lower_is_better": 0.031066887032893786,
+      "quantum_better_calibrated": false
+    },
+    {
+      "condition": "clinical_only",
+      "accuracy_classical": 0.6666666666666666,
+      "accuracy_quantum": 0.6507936507936508,
+      "accuracy_delta": -0.015873015873015817,
+      "ece_classical": 0.1319072459653218,
+      "ece_quantum": 0.09247398912423128,
+      "ece_delta_lower_is_better": -0.03943325684109052,
+      "brier_classical": 0.4479812084995006,
+      "brier_quantum": 0.45117917504226623,
+      "brier_delta_lower_is_better": 0.0031979665427656068,
+      "quantum_better_calibrated": false
+    }
+  ],
+  "robustness_degradation": [
+    {
+      "model": "ClassicalControl",
+      "metric": "accuracy",
+      "missing_modality": "image_only",
+      "complete": 0.783068783068783,
+      "missing": 0.7301587301587301,
+      "complete_minus_missing": 0.05291005291005291
+    },
+    {
+      "model": "ClassicalControl",
+      "metric": "accuracy",
+      "missing_modality": "clinical_only",
+      "complete": 0.783068783068783,
+      "missing": 0.6666666666666666,
+      "complete_minus_missing": 0.1164021164021164
+    },
+    {
+      "model": "ClassicalControl",
+      "metric": "macro_f1",
+      "missing_modality": "image_only",
+      "complete": 0.7477222103069288,
+      "missing": 0.6931579203705469,
+      "complete_minus_missing": 0.05456428993638185
+    },
+    {
+      "model": "ClassicalControl",
+      "metric": "macro_f1",
+      "missing_modality": "clinical_only",
+      "complete": 0.7477222103069288,
+      "missing": 0.593969181033775,
+      "complete_minus_missing": 0.1537530292731537
+    },
+    {
+      "model": "QuantumAugmented",
+      "metric": "accuracy",
+      "missing_modality": "image_only",
+      "complete": 0.746031746031746,
+      "missing": 0.7037037037037037,
+      "complete_minus_missing": 0.042328042328042326
+    },
+    {
+      "model": "QuantumAugmented",
+      "metric": "accuracy",
+      "missing_modality": "clinical_only",
+      "complete": 0.746031746031746,
+      "missing": 0.6507936507936508,
+      "complete_minus_missing": 0.09523809523809523
+    },
+    {
+      "model": "QuantumAugmented",
+      "metric": "macro_f1",
+      "missing_modality": "image_only",
+      "complete": 0.70108769696742,
+      "missing": 0.6633315683575135,
+      "complete_minus_missing": 0.037756128609906514
+    },
+    {
+      "model": "QuantumAugmented",
+      "metric": "macro_f1",
+      "missing_modality": "clinical_only",
+      "complete": 0.70108769696742,
+      "missing": 0.586423607101578,
+      "complete_minus_missing": 0.11466408986584198
+    }
+  ],
+  "n_patients": 189,
+  "n_seeds": 5,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}
