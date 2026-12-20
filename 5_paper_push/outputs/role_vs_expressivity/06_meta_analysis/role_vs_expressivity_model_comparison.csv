@@ -1,0 +1,13 @@
+evidence_tier,outcome,model,n_rows,n_configurations,grouped_oof_r2,grouped_oof_rmse
+screen_only,both_macro_f1,role_only,152,76,0.6686955646314281,0.09320739808091662
+screen_only,both_macro_f1,expressivity_only,152,76,0.003139499437459725,0.16167912628224945
+screen_only,both_macro_f1,role_plus_expressivity,152,76,0.6682803541984201,0.09326578632157789
+screen_only,both_accuracy,role_only,152,76,0.6207121971695523,0.08640767805635029
+screen_only,both_accuracy,expressivity_only,152,76,-0.0072106444086545984,0.14080823344509721
+screen_only,both_accuracy,role_plus_expressivity,152,76,0.6397301819424589,0.08421352310946405
+screen_only,image_only_degradation,role_only,152,76,0.12433112127463897,0.0834736351025766
+screen_only,image_only_degradation,expressivity_only,152,76,-0.01462518877600627,0.08985291868842933
+screen_only,image_only_degradation,role_plus_expressivity,152,76,0.12086757252418912,0.08363855456593053
+screen_only,clinical_only_degradation,role_only,152,76,0.31668162834971725,0.10786102000873529
+screen_only,clinical_only_degradation,expressivity_only,152,76,-0.006572988511903466,0.13091084021156724
+screen_only,clinical_only_degradation,role_plus_expressivity,152,76,0.34664374672671106,0.10546977034581526

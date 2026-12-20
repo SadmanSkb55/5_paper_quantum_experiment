@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Frozen backbone reproduction, 5-fold pooled OOF, both-modality (Phase 01)}
+\label{tab:table1_backbone_reproduction}
+\begin{tabular}{lrrrr}
+\toprule
+method & accuracy & balanced\_accuracy & macro\_f1 & weighted\_f1 \\
+\midrule
+NoQ\_RealWeightedFusion & 0.7037 & 0.6347 & 0.6365 & 0.6981 \\
+PQFA\_on\_16D\_fused & 0.7037 & 0.6528 & 0.6545 & 0.7048 \\
+ANGA\_NoAlign\_real & 0.6931 & 0.6398 & 0.6392 & 0.6911 \\
+ANGA\_Align\_real & 0.6720 & 0.6085 & 0.6103 & 0.6678 \\
+\bottomrule
+\end{tabular}
+\end{table}

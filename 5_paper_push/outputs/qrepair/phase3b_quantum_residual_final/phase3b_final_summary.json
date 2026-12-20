@@ -1,0 +1,99 @@
+{
+  "summary_table": [
+    {
+      "index": "E4_accuracy",
+      "mean_pct": 56.85023369233896,
+      "std_pct": 7.87949046907417
+    },
+    {
+      "index": "E4_macro_f1",
+      "mean_pct": 43.343349801391454,
+      "std_pct": 9.735066233755234
+    },
+    {
+      "index": "E4_RBF_accuracy",
+      "mean_pct": 57.1509855720382,
+      "std_pct": 7.0959215342319055
+    },
+    {
+      "index": "E4_RBF_macro_f1",
+      "mean_pct": 42.99182810423584,
+      "std_pct": 8.944378494071078
+    },
+    {
+      "index": "E4_Quantum_accuracy",
+      "mean_pct": 56.33001422475108,
+      "std_pct": 7.7807262013072656
+    },
+    {
+      "index": "E4_Quantum_macro_f1",
+      "mean_pct": 43.210255058210755,
+      "std_pct": 9.369409313821475
+    }
+  ],
+  "rbf_vs_e4_bootstrap": {
+    "accuracy_delta_pp_mean": 0.5687830687830687,
+    "accuracy_delta_pp_ci": [
+      -2.64550264550264,
+      3.703703703703698
+    ],
+    "macro_f1_delta_pp_mean": 0.5108980466835147,
+    "macro_f1_delta_pp_ci": [
+      -3.7947271672499214,
+      4.685698972859289
+    ]
+  },
+  "quantum_vs_e4_bootstrap": {
+    "accuracy_delta_pp_mean": -1.0526455026455024,
+    "accuracy_delta_pp_ci": [
+      -5.291005291005291,
+      2.645502645502651
+    ],
+    "macro_f1_delta_pp_mean": 0.37201928594019373,
+    "macro_f1_delta_pp_ci": [
+      -4.830342707444529,
+      5.487849538737275
+    ]
+  },
+  "quantum_vs_rbf_bootstrap": {
+    "accuracy_delta_pp_mean": -1.6214285714285714,
+    "accuracy_delta_pp_ci": [
+      -6.349206349206349,
+      3.1746031746031744
+    ],
+    "macro_f1_delta_pp_mean": -0.13887876074332098,
+    "macro_f1_delta_pp_ci": [
+      -6.073118721463073,
+      6.1483028517231535
+    ]
+  },
+  "rbf_error_accounting": {
+    "recovered_errors": 5,
+    "new_errors_introduced": 4,
+    "net_corrected": 1,
+    "n_patients": 189
+  },
+  "quantum_error_accounting": {
+    "recovered_errors": 7,
+    "new_errors_introduced": 9,
+    "net_corrected": -2,
+    "n_patients": 189
+  },
+  "quantum_beats_e4_ci_strict": false,
+  "quantum_beats_rbf_ci_strict": false,
+  "locked_quantum_config": {
+    "n_qubits": 6,
+    "encoding": "angle",
+    "lambda": 1.0
+  },
+  "n_patients": 189,
+  "n_seeds": 7,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

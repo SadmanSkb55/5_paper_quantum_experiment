@@ -20,71 +20,71 @@
     },
     {
       "method": "ANGA_NoAlign_real",
-      "accuracy": 0.656084656084656,
-      "balanced_accuracy": 0.5904466966966967,
-      "macro_f1": 0.5901234070338598,
-      "weighted_f1": 0.6505877793169145,
-      "macro_precision": 0.5908371284282671,
-      "macro_recall": 0.5904466966966967
+      "accuracy": 0.6931216931216931,
+      "balanced_accuracy": 0.6397522522522523,
+      "macro_f1": 0.6391581831035701,
+      "weighted_f1": 0.6910623717693354,
+      "macro_precision": 0.6404761904761905,
+      "macro_recall": 0.6397522522522523
     },
     {
       "method": "ANGA_Align_real",
-      "accuracy": 0.7037037037037037,
-      "balanced_accuracy": 0.6544857357357358,
-      "macro_f1": 0.6525332772873756,
-      "weighted_f1": 0.7023994577514346,
-      "macro_precision": 0.6534430324752905,
-      "macro_recall": 0.6544857357357358
+      "accuracy": 0.671957671957672,
+      "balanced_accuracy": 0.6085022522522523,
+      "macro_f1": 0.610294438019885,
+      "weighted_f1": 0.6678464577933837,
+      "macro_precision": 0.6152734877734878,
+      "macro_recall": 0.6085022522522523
     }
   ],
   "missing_modality_results": [
     {
       "method": "ANGA_Align_real",
       "modality": "both",
-      "accuracy": 0.6665718349928876,
-      "balanced_accuracy": 0.6058571428571429,
-      "macro_f1": 0.6052918414918416,
-      "weighted_f1": 0.6628803984067142
+      "accuracy": 0.6718349928876245,
+      "balanced_accuracy": 0.6048571428571428,
+      "macro_f1": 0.6061412139975607,
+      "weighted_f1": 0.6666876246915354
     },
     {
       "method": "ANGA_Align_real",
       "modality": "clinical_only",
-      "accuracy": 0.6031294452347085,
-      "balanced_accuracy": 0.5223333333333333,
-      "macro_f1": 0.512109964201605,
-      "weighted_f1": 0.5901909239843084
+      "accuracy": 0.6136557610241821,
+      "balanced_accuracy": 0.5377142857142857,
+      "macro_f1": 0.5251331032139216,
+      "weighted_f1": 0.6025634458117969
     },
     {
       "method": "ANGA_Align_real",
       "modality": "image_only",
-      "accuracy": 0.6082503556187767,
-      "balanced_accuracy": 0.5443809523809524,
-      "macro_f1": 0.5354610328006747,
-      "weighted_f1": 0.5995788653396004
+      "accuracy": 0.5978662873399715,
+      "balanced_accuracy": 0.530047619047619,
+      "macro_f1": 0.5314095154064463,
+      "weighted_f1": 0.5965000385540162
     },
     {
       "method": "ANGA_NoAlign_real",
       "modality": "both",
-      "accuracy": 0.6662873399715504,
-      "balanced_accuracy": 0.6103809523809524,
-      "macro_f1": 0.6046427268637795,
-      "weighted_f1": 0.6634053383000752
+      "accuracy": 0.6930298719772404,
+      "balanced_accuracy": 0.6371904761904762,
+      "macro_f1": 0.6360569182451534,
+      "weighted_f1": 0.6907267454140519
     },
     {
       "method": "ANGA_NoAlign_real",
       "modality": "clinical_only",
-      "accuracy": 0.6238975817923187,
-      "balanced_accuracy": 0.5468571428571429,
-      "macro_f1": 0.535155615342316,
-      "weighted_f1": 0.6105210679830414
+      "accuracy": 0.6453769559032716,
+      "balanced_accuracy": 0.5789047619047618,
+      "macro_f1": 0.5491406147941886,
+      "weighted_f1": 0.624355848396932
     },
     {
       "method": "ANGA_NoAlign_real",
       "modality": "image_only",
-      "accuracy": 0.603271692745377,
-      "balanced_accuracy": 0.5448571428571428,
-      "macro_f1": 0.5349716894642725,
-      "weighted_f1": 0.5965307978426164
+      "accuracy": 0.6135135135135135,
+      "balanced_accuracy": 0.5462857142857143,
+      "macro_f1": 0.5435172529479166,
+      "weighted_f1": 0.6072372899809971
     }
   ],
   "vs_references": [
@@ -108,21 +108,21 @@
     },
     {
       "source": "ANGA_NoAlign_real",
-      "accuracy": 0.656084656084656,
-      "balanced_accuracy": 0.5904466966966967,
-      "macro_f1": 0.5901234070338598,
-      "weighted_f1": 0.6505877793169145,
-      "macro_precision": 0.5908371284282671,
-      "macro_recall": 0.5904466966966967
+      "accuracy": 0.6931216931216931,
+      "balanced_accuracy": 0.6397522522522523,
+      "macro_f1": 0.6391581831035701,
+      "weighted_f1": 0.6910623717693354,
+      "macro_precision": 0.6404761904761905,
+      "macro_recall": 0.6397522522522523
     },
     {
       "source": "ANGA_Align_real",
-      "accuracy": 0.7037037037037037,
-      "balanced_accuracy": 0.6544857357357358,
-      "macro_f1": 0.6525332772873756,
-      "weighted_f1": 0.7023994577514346,
-      "macro_precision": 0.6534430324752905,
-      "macro_recall": 0.6544857357357358
+      "accuracy": 0.671957671957672,
+      "balanced_accuracy": 0.6085022522522523,
+      "macro_f1": 0.610294438019885,
+      "weighted_f1": 0.6678464577933837,
+      "macro_precision": 0.6152734877734878,
+      "macro_recall": 0.6085022522522523
     },
     {
       "source": "Exp4_weighted_alpha_fusion (original, external)",

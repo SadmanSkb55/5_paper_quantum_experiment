@@ -1,0 +1,1207 @@
+{
+  "notebook": "CAMP-Q_06_Statistical_Validation",
+  "gate_passed": true,
+  "real_data_run": true,
+  "data_source": "real",
+  "quick": false,
+  "h2_final_verdict": "NULL_LEANS_D",
+  "go_no_go_branch": "No joint benefit detectable -> honest negative branch: 'adaptivity helps alone (if the sub-claims hold), joint coupling does not add measurably'. Proceed to CAMP-Q_07 with that framing.",
+  "primary": {
+    "endpoint": "pooled worst-pattern test loss, E - D+ (negative = E better), reference budget, uncharged",
+    "n_patients": 189,
+    "n_seeds": 7,
+    "n_folds": 5,
+    "E_worst_loss": 1.1069088322824958,
+    "Dplus_worst_loss": 1.1060674772035355,
+    "delta": 0.0008413550789602946,
+    "patient_ci95": [
+      -0.0015569030270107737,
+      0.0028103730107378135
+    ],
+    "patient_p": 0.4936,
+    "P_E_better": 0.2468,
+    "f1_delta": -0.0027493804900603413,
+    "f1_ci95": [
+      -0.007420117318925017,
+      0.0036980495831017944
+    ],
+    "crossed_delta": 0.0008461890705997074,
+    "crossed_ci95": [
+      -0.003779678898454454,
+      0.007257625281427512
+    ],
+    "crossed_p": 0.8216,
+    "seed_wins": 3,
+    "fold_wins": 1,
+    "seed_level_deltas": {
+      "42": -0.0047273885476675215,
+      "43": 0.0,
+      "44": 0.0,
+      "123": -0.0012691035367042858,
+      "2024": 0.011382150928684442,
+      "3407": -0.002170251329495887,
+      "7777": 0.002674078037905314
+    },
+    "signflip_p_seeds": 0.75,
+    "signflip_p_folds": 0.625
+  },
+  "robustness_criteria": {
+    "patient_CI_excludes_0_for_E": false,
+    "seed_wins>=thr": false,
+    "crossed_CI_consistent": false,
+    "sensitivity_share>=thr": false
+  },
+  "subclaims_hold": {
+    "B_beats_A": false,
+    "C_beats_A": false,
+    "D_beats_A": false,
+    "B+_beats_A": false,
+    "D+_beats_A": false
+  },
+  "E_vs_classical_controls": {
+    "CL_LIN": {
+      "delta": 0.07330409377421497,
+      "ci": [
+        0.018371893445847567,
+        0.10769790133601807
+      ]
+    },
+    "CL_MLP": {
+      "delta": 0.10539889426661189,
+      "ci": [
+        0.014388249308354478,
+        0.26250042504584314
+      ]
+    }
+  },
+  "sensitivity": {
+    "share_point_estimate_E_better": 0.5333333333333333,
+    "share_CI_excludes_0_E_better": 0.0,
+    "table": [
+      {
+        "setting": "DEFAULT (E)",
+        "kind": "default",
+        "joint": "E",
+        "loss_delta": -0.0015757962,
+        "ci_lo": -0.0047481199,
+        "ci_hi": 0.0015481106,
+        "p": 0.3168,
+        "f1_delta": -7.23547e-05,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "DEFAULT (E_la, every 10)",
+        "kind": "default",
+        "joint": "E_la",
+        "loss_delta": -0.0242592962,
+        "ci_lo": -0.0548186603,
+        "ci_hi": 0.0367961015,
+        "p": 0.5688,
+        "f1_delta": 0.0007100565,
+        "seeds X wins": 3,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "BETA=0.5",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 0.0006819943,
+        "ci_lo": -0.0009868563,
+        "ci_hi": 0.0024472066,
+        "p": 0.344,
+        "f1_delta": -0.000566847,
+        "seeds X wins": 0,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "BETA=2.0",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 9.65243e-05,
+        "ci_lo": -0.0056064412,
+        "ci_hi": 0.016287191,
+        "p": 0.6196,
+        "f1_delta": -0.0051192759,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "RHO=0.25",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": -0.002776225,
+        "ci_lo": -0.005381284,
+        "ci_hi": 0.0020253271,
+        "p": 0.132,
+        "f1_delta": -0.0001644756,
+        "seeds X wins": 2,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "RHO=1.0",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 0.0002767165,
+        "ci_lo": -0.0020597979,
+        "ci_hi": 0.0024925334,
+        "p": 0.7724,
+        "f1_delta": 0.0047883616,
+        "seeds X wins": 0,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "GAP_FLOOR=0.05",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": -0.0015757962,
+        "ci_lo": -0.004668119,
+        "ci_hi": 0.0014610352,
+        "p": 0.3012,
+        "f1_delta": -0.0003206419,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "GAP_FLOOR=0.2",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": -0.0015757962,
+        "ci_lo": -0.0047378174,
+        "ci_hi": 0.0014050841,
+        "p": 0.2748,
+        "f1_delta": -0.0007504339,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "SHOT_GRID=[20,100,500]",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p": 1.0,
+        "f1_delta": 0.0,
+        "seeds X wins": 0,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "SHOT_GRID=[10,50,100,500,1000]",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 0.0002596022,
+        "ci_lo": -0.0002665125,
+        "ci_hi": 0.0010650448,
+        "p": 0.3276,
+        "f1_delta": -0.0001539713,
+        "seeds X wins": 0,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "EXPLORATION=thompson",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 0.0028751507,
+        "ci_lo": -0.0011730439,
+        "ci_hi": 0.0078819659,
+        "p": 0.1676,
+        "f1_delta": 0.0019907147,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "COST_EXPONENT=0.5",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": -0.0075605087,
+        "ci_lo": -0.0298495593,
+        "ci_hi": 0.0266222346,
+        "p": 0.7812,
+        "f1_delta": -0.021396436,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "NOISE_MULT=0.5",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": 0.0005018311,
+        "ci_lo": -0.0004340311,
+        "ci_hi": 0.0014327415,
+        "p": 0.4436,
+        "f1_delta": 0.0,
+        "seeds X wins": 0,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": false
+      },
+      {
+        "setting": "NOISE_MULT=2.0",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": -0.0013633769,
+        "ci_lo": -0.0079509983,
+        "ci_hi": 0.0122025527,
+        "p": 0.8748,
+        "f1_delta": 0.0054280205,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "ALIGNMENT=off",
+        "kind": "sensitivity",
+        "joint": "E",
+        "loss_delta": -0.0002821379,
+        "ci_lo": -0.006600248,
+        "ci_hi": 0.0060822377,
+        "p": 0.96,
+        "f1_delta": 0.0011192743,
+        "seeds X wins": 1,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "LOOKAHEAD_EVERY=5",
+        "kind": "sensitivity",
+        "joint": "E_la",
+        "loss_delta": -0.0341440729,
+        "ci_lo": -0.080719456,
+        "ci_hi": 0.0139765366,
+        "p": 0.2252,
+        "f1_delta": 0.0013247637,
+        "seeds X wins": 3,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      },
+      {
+        "setting": "LOOKAHEAD_EVERY=20",
+        "kind": "sensitivity",
+        "joint": "E_la",
+        "loss_delta": -0.0151108261,
+        "ci_lo": -0.0412729999,
+        "ci_hi": 0.0166464709,
+        "p": 0.4824,
+        "f1_delta": -0.0173344276,
+        "seeds X wins": 2,
+        "n_seeds": 3,
+        "CI_excludes_0": false,
+        "E_better": true
+      }
+    ]
+  },
+  "by_budget": [
+    {
+      "budget_mult": 0.33,
+      "X": "E",
+      "Y": "D+",
+      "loss_delta": 0.0003691044,
+      "ci_lo": -0.0009392121,
+      "ci_hi": 0.0017802671,
+      "p": 0.5488,
+      "P(X better)": 0.2744,
+      "seeds X wins": 2
+    },
+    {
+      "budget_mult": 0.33,
+      "X": "E",
+      "Y": "A",
+      "loss_delta": 0.0362294472,
+      "ci_lo": 0.001961906,
+      "ci_hi": 0.0922124154,
+      "p": 0.0384,
+      "P(X better)": 0.0192,
+      "seeds X wins": 3
+    },
+    {
+      "budget_mult": 0.33,
+      "X": "E",
+      "Y": "FIXED",
+      "loss_delta": 0.0304839529,
+      "ci_lo": -0.0031653166,
+      "ci_hi": 0.0889264619,
+      "p": 0.0792,
+      "P(X better)": 0.0396,
+      "seeds X wins": 3
+    },
+    {
+      "budget_mult": 0.33,
+      "X": "D+",
+      "Y": "A",
+      "loss_delta": 0.0358603427,
+      "ci_lo": 0.0017702921,
+      "ci_hi": 0.0918374384,
+      "p": 0.04,
+      "P(X better)": 0.02,
+      "seeds X wins": 3
+    },
+    {
+      "budget_mult": 1.0,
+      "X": "E",
+      "Y": "D+",
+      "loss_delta": 0.0008413551,
+      "ci_lo": -0.001556903,
+      "ci_hi": 0.002810373,
+      "p": 0.4936,
+      "P(X better)": 0.2468,
+      "seeds X wins": 3
+    },
+    {
+      "budget_mult": 1.0,
+      "X": "E",
+      "Y": "A",
+      "loss_delta": 0.0485165483,
+      "ci_lo": 0.0113779221,
+      "ci_hi": 0.081386771,
+      "p": 0.0084,
+      "P(X better)": 0.0042,
+      "seeds X wins": 0
+    },
+    {
+      "budget_mult": 1.0,
+      "X": "E",
+      "Y": "FIXED",
+      "loss_delta": 0.0582313039,
+      "ci_lo": 0.0139620375,
+      "ci_hi": 0.0938515405,
+      "p": 0.0052,
+      "P(X better)": 0.0026,
+      "seeds X wins": 0
+    },
+    {
+      "budget_mult": 1.0,
+      "X": "D+",
+      "Y": "A",
+      "loss_delta": 0.0476751933,
+      "ci_lo": 0.0106160295,
+      "ci_hi": 0.0809456059,
+      "p": 0.0108,
+      "P(X better)": 0.0054,
+      "seeds X wins": 0
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "E",
+      "Y": "D+",
+      "loss_delta": -0.0046608574,
+      "ci_lo": -0.010916987,
+      "ci_hi": 0.0030809146,
+      "p": 0.362,
+      "P(X better)": 0.819,
+      "seeds X wins": 5
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "E",
+      "Y": "A",
+      "loss_delta": 0.0553781625,
+      "ci_lo": 0.0124887184,
+      "ci_hi": 0.0905009809,
+      "p": 0.008,
+      "P(X better)": 0.004,
+      "seeds X wins": 0
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "E",
+      "Y": "FIXED",
+      "loss_delta": 0.0505605617,
+      "ci_lo": -0.0043248302,
+      "ci_hi": 0.0883629232,
+      "p": 0.0776,
+      "P(X better)": 0.0388,
+      "seeds X wins": 1
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "D+",
+      "Y": "A",
+      "loss_delta": 0.06003902,
+      "ci_lo": 0.0146886623,
+      "ci_hi": 0.0965533411,
+      "p": 0.0076,
+      "P(X better)": 0.0038,
+      "seeds X wins": 0
+    }
+  ],
+  "charged_accounting": [
+    {
+      "budget_mult": 3.0,
+      "X": "E",
+      "Y": "D+",
+      "loss_delta": -0.0034226672,
+      "ci_lo": -0.0109037428,
+      "ci_hi": 0.0030915423,
+      "p": 0.3792,
+      "seeds X wins": 5
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "E",
+      "Y": "A",
+      "loss_delta": 0.0476659097,
+      "ci_lo": 0.0083387724,
+      "ci_hi": 0.0845183062,
+      "p": 0.0172,
+      "seeds X wins": 0
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "E",
+      "Y": "FIXED",
+      "loss_delta": 0.0428483088,
+      "ci_lo": -0.0117517723,
+      "ci_hi": 0.0892763555,
+      "p": 0.1452,
+      "seeds X wins": 1
+    },
+    {
+      "budget_mult": 3.0,
+      "X": "D+",
+      "Y": "A",
+      "loss_delta": 0.0510885768,
+      "ci_lo": 0.010490661,
+      "ci_hi": 0.0889635096,
+      "p": 0.0132,
+      "seeds X wins": 0
+    }
+  ],
+  "subclaim_table": [
+    {
+      "X": "B",
+      "Y": "A",
+      "loss_delta": 0.0038376525,
+      "ci_lo": -0.0189746351,
+      "ci_hi": 0.0281251831,
+      "p": 0.8296,
+      "P(X better)": 0.4148,
+      "f1_delta": 0.0005916675,
+      "f1_lo": -0.0189418967,
+      "f1_hi": 0.0182906429,
+      "seeds X wins": 4,
+      "p_holm": 0.8296,
+      "sig_holm_0.05": false,
+      "family": "subclaims_vs_A"
+    },
+    {
+      "X": "C",
+      "Y": "A",
+      "loss_delta": 0.0267217682,
+      "ci_lo": -0.0078085055,
+      "ci_hi": 0.061459036,
+      "p": 0.122,
+      "P(X better)": 0.061,
+      "f1_delta": -0.016357073,
+      "f1_lo": -0.0329677592,
+      "f1_hi": 0.002877409,
+      "seeds X wins": 0,
+      "p_holm": 0.244,
+      "sig_holm_0.05": false,
+      "family": "subclaims_vs_A"
+    },
+    {
+      "X": "D",
+      "Y": "A",
+      "loss_delta": 0.0566367544,
+      "ci_lo": -0.0033278095,
+      "ci_hi": 0.1238873587,
+      "p": 0.0708,
+      "P(X better)": 0.0354,
+      "f1_delta": 0.0005104555,
+      "f1_lo": -0.0225343184,
+      "f1_hi": 0.0185636998,
+      "seeds X wins": 1,
+      "p_holm": 0.2124,
+      "sig_holm_0.05": false,
+      "family": "subclaims_vs_A"
+    },
+    {
+      "X": "B+",
+      "Y": "A",
+      "loss_delta": 0.0472304844,
+      "ci_lo": 0.007160632,
+      "ci_hi": 0.0760527966,
+      "p": 0.0176,
+      "P(X better)": 0.0088,
+      "f1_delta": -0.0026020561,
+      "f1_lo": -0.0219606421,
+      "f1_hi": 0.0144684187,
+      "seeds X wins": 1,
+      "p_holm": 0.0704,
+      "sig_holm_0.05": false,
+      "family": "subclaims_vs_A"
+    },
+    {
+      "X": "D+",
+      "Y": "A",
+      "loss_delta": 0.0476751933,
+      "ci_lo": 0.0106160295,
+      "ci_hi": 0.0809456059,
+      "p": 0.0108,
+      "P(X better)": 0.0054,
+      "f1_delta": -0.0072658238,
+      "f1_lo": -0.0325190121,
+      "f1_hi": 0.0136285149,
+      "seeds X wins": 0,
+      "p_holm": 0.054,
+      "sig_holm_0.05": false,
+      "family": "subclaims_vs_A"
+    },
+    {
+      "X": "E",
+      "Y": "A",
+      "loss_delta": 0.0485165483,
+      "ci_lo": 0.0113779221,
+      "ci_hi": 0.081386771,
+      "p": 0.0084,
+      "P(X better)": 0.0042,
+      "f1_delta": -0.0100152042,
+      "f1_lo": -0.0342132102,
+      "f1_hi": 0.0108178216,
+      "seeds X wins": 0,
+      "p_holm": 0.0504,
+      "sig_holm_0.05": false,
+      "family": "subclaims_vs_A"
+    }
+  ],
+  "secondary_family": [
+    {
+      "X": "E",
+      "Y": "D",
+      "loss_delta": -0.0081202061,
+      "ci_lo": -0.0784381484,
+      "ci_hi": 0.0549672446,
+      "p": 0.6108,
+      "P(X better)": 0.6946,
+      "f1_delta": -0.0105256597,
+      "f1_lo": -0.0334874289,
+      "f1_hi": 0.0136134645,
+      "seeds X wins": 4,
+      "p_holm": 1.0,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "B+",
+      "loss_delta": 0.0012860639,
+      "ci_lo": -0.0310266958,
+      "ci_hi": 0.0442680532,
+      "p": 0.9384,
+      "P(X better)": 0.5308,
+      "f1_delta": -0.0074131482,
+      "f1_lo": -0.0266030094,
+      "f1_hi": 0.0116755908,
+      "seeds X wins": 4,
+      "p_holm": 1.0,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "C",
+      "loss_delta": 0.0217947802,
+      "ci_lo": -0.0059045934,
+      "ci_hi": 0.043211685,
+      "p": 0.1352,
+      "P(X better)": 0.0676,
+      "f1_delta": 0.0063418688,
+      "f1_lo": -0.0173110077,
+      "f1_hi": 0.0242628144,
+      "seeds X wins": 2,
+      "p_holm": 0.9464,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "B",
+      "loss_delta": 0.0446788959,
+      "ci_lo": 0.0080960847,
+      "ci_hi": 0.0840073214,
+      "p": 0.01,
+      "P(X better)": 0.005,
+      "f1_delta": -0.0106068717,
+      "f1_lo": -0.0356566625,
+      "f1_hi": 0.0119894285,
+      "seeds X wins": 1,
+      "p_holm": 0.09,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "FIXED",
+      "loss_delta": 0.0582313039,
+      "ci_lo": 0.0139620375,
+      "ci_hi": 0.0938515405,
+      "p": 0.0052,
+      "P(X better)": 0.0026,
+      "f1_delta": -0.000178097,
+      "f1_lo": -0.0248963108,
+      "f1_hi": 0.0179546309,
+      "seeds X wins": 0,
+      "p_holm": 0.0624,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "A",
+      "loss_delta": 0.0485165483,
+      "ci_lo": 0.0113779221,
+      "ci_hi": 0.081386771,
+      "p": 0.0084,
+      "P(X better)": 0.0042,
+      "f1_delta": -0.0100152042,
+      "f1_lo": -0.0342132102,
+      "f1_hi": 0.0108178216,
+      "seeds X wins": 0,
+      "p_holm": 0.088,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "D+",
+      "Y": "B+",
+      "loss_delta": 0.0004447088,
+      "ci_lo": -0.0313661386,
+      "ci_hi": 0.042833003,
+      "p": 0.9028,
+      "P(X better)": 0.5486,
+      "f1_delta": -0.0046637677,
+      "f1_lo": -0.0257237079,
+      "f1_hi": 0.0147312634,
+      "seeds X wins": 3,
+      "p_holm": 1.0,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "D+",
+      "Y": "C",
+      "loss_delta": 0.0209534251,
+      "ci_lo": -0.0068896088,
+      "ci_hi": 0.0429028744,
+      "p": 0.1576,
+      "P(X better)": 0.0788,
+      "f1_delta": 0.0090912493,
+      "f1_lo": -0.0159167715,
+      "f1_hi": 0.0256584452,
+      "seeds X wins": 2,
+      "p_holm": 0.9464,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "CL_LIN",
+      "loss_delta": 0.0733040938,
+      "ci_lo": 0.0183718934,
+      "ci_hi": 0.1076979013,
+      "p": 0.008,
+      "P(X better)": 0.004,
+      "f1_delta": -0.0379963836,
+      "f1_lo": -0.0731526159,
+      "f1_hi": 0.0036211126,
+      "seeds X wins": 0,
+      "p_holm": 0.088,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "E",
+      "Y": "CL_MLP",
+      "loss_delta": 0.1053988943,
+      "ci_lo": 0.0143882493,
+      "ci_hi": 0.262500425,
+      "p": 0.02,
+      "P(X better)": 0.01,
+      "f1_delta": -0.0230738004,
+      "f1_lo": -0.0515882633,
+      "f1_hi": 0.0140763912,
+      "seeds X wins": 0,
+      "p_holm": 0.16,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "FIXED",
+      "Y": "CL_LIN",
+      "loss_delta": 0.0150727899,
+      "ci_lo": -0.030695373,
+      "ci_hi": 0.0564971924,
+      "p": 0.54,
+      "P(X better)": 0.27,
+      "f1_delta": -0.0378182867,
+      "f1_lo": -0.0687812731,
+      "f1_hi": 0.0077087517,
+      "seeds X wins": 3,
+      "p_holm": 1.0,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    },
+    {
+      "X": "FIXED",
+      "Y": "CL_MLP",
+      "loss_delta": 0.0471675903,
+      "ci_lo": -0.0250511034,
+      "ci_hi": 0.1813828462,
+      "p": 0.2104,
+      "P(X better)": 0.1052,
+      "f1_delta": -0.0228957034,
+      "f1_lo": -0.0468602789,
+      "f1_hi": 0.017900801,
+      "seeds X wins": 0,
+      "p_holm": 1.0,
+      "sig_holm_0.05": false,
+      "family": "secondary"
+    }
+  ],
+  "secondary_metrics_E_vs_Dplus": [
+    {
+      "metric": "test_worst_loss",
+      "better_is": "lower",
+      "E": 1.1467403083,
+      "D+": 1.1458941192,
+      "delta(E-D+)": 0.0008461891,
+      "ci_lo": -0.0037796789,
+      "ci_hi": 0.0072576253,
+      "p": 0.8216,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "test_worst_f1",
+      "better_is": "higher",
+      "E": 0.4801617899,
+      "D+": 0.4811285913,
+      "delta(E-D+)": -0.0009668014,
+      "ci_lo": -0.0117164081,
+      "ci_hi": 0.0075112672,
+      "p": 0.8392,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "test_worst_ba",
+      "better_is": "higher",
+      "E": 0.4994693878,
+      "D+": 0.5002721088,
+      "delta(E-D+)": -0.0008027211,
+      "ci_lo": -0.0119421769,
+      "ci_hi": 0.0080955782,
+      "p": 0.8704,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "test_mean_ece",
+      "better_is": "lower",
+      "E": 0.1606434386,
+      "D+": 0.1601193875,
+      "delta(E-D+)": 0.0005240512,
+      "ci_lo": -0.0033695694,
+      "ci_hi": 0.0048254308,
+      "p": 0.8352,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "test_mean_brier",
+      "better_is": "lower",
+      "E": 0.466404725,
+      "D+": 0.4663561857,
+      "delta(E-D+)": 4.85393e-05,
+      "ci_lo": -0.0013065767,
+      "ci_hi": 0.001539621,
+      "p": 0.98,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "noise0.01_worst_loss",
+      "better_is": "lower",
+      "E": 1.1456307717,
+      "D+": 1.1447653457,
+      "delta(E-D+)": 0.000865426,
+      "ci_lo": -0.0036808102,
+      "ci_hi": 0.0072084424,
+      "p": 0.812,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "noise0.1_worst_loss",
+      "better_is": "lower",
+      "E": 1.1369724447,
+      "D+": 1.1359461908,
+      "delta(E-D+)": 0.001026254,
+      "ci_lo": -0.002844633,
+      "ci_hi": 0.0069066582,
+      "p": 0.7476,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "oracle_acc",
+      "better_is": "higher",
+      "E": 0.283999221,
+      "D+": 0.2889631856,
+      "delta(E-D+)": -0.0049639646,
+      "ci_lo": -0.0311782741,
+      "ci_hi": 0.0103091313,
+      "p": 0.6652,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "oracle_regret",
+      "better_is": "lower",
+      "E": 0.0019566335,
+      "D+": 0.0019497352,
+      "delta(E-D+)": 6.8984e-06,
+      "ci_lo": -7.36485e-05,
+      "ci_hi": 0.0001055063,
+      "p": 0.8968,
+      "E_better": false,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "val_gain_per_kshot",
+      "better_is": "higher",
+      "E": 0.0271598318,
+      "D+": 0.0271587471,
+      "delta(E-D+)": 1.0848e-06,
+      "ci_lo": -0.000120741,
+      "ci_hi": 0.0001261395,
+      "p": 0.9684,
+      "E_better": true,
+      "CI_excludes_0": false
+    },
+    {
+      "metric": "overhead_frac",
+      "better_is": "lower",
+      "E": 0.0020114273,
+      "D+": 0.0023661185,
+      "delta(E-D+)": -0.0003546912,
+      "ci_lo": -0.0004922395,
+      "ci_hi": -0.0002432847,
+      "p": 0.0002,
+      "E_better": true,
+      "CI_excludes_0": true
+    }
+  ],
+  "ablations": [
+    {
+      "joint_variant": "E",
+      "vs": "D+",
+      "seeds": 3,
+      "loss_delta": -0.0015757962,
+      "ci_lo": -0.0047481199,
+      "ci_hi": 0.0015481106,
+      "p": 0.3168,
+      "seeds X wins": 1
+    },
+    {
+      "joint_variant": "E_ts",
+      "vs": "D+",
+      "seeds": 3,
+      "loss_delta": 0.0330360832,
+      "ci_lo": -0.0012798219,
+      "ci_hi": 0.0976642099,
+      "p": 0.0572,
+      "seeds X wins": 1
+    },
+    {
+      "joint_variant": "E_la",
+      "vs": "D+",
+      "seeds": 3,
+      "loss_delta": -0.0242592962,
+      "ci_lo": -0.0548186603,
+      "ci_hi": 0.0367961015,
+      "p": 0.5688,
+      "seeds X wins": 3
+    }
+  ],
+  "checks": {
+    "V1_completeness": {
+      "pass": true,
+      "detail": {
+        "expected": 1255,
+        "have": 1255,
+        "missing_example": []
+      }
+    },
+    "V2_seed_list": {
+      "pass": true,
+      "detail": {
+        "seeds": [
+          42,
+          43,
+          44,
+          123,
+          2024,
+          3407,
+          7777
+        ],
+        "quick": false
+      }
+    },
+    "V3_patient_coverage": {
+      "pass": true,
+      "detail": {
+        "n_bad_groups": 0,
+        "example": [],
+        "n_patients_expected": 189
+      }
+    },
+    "V4_budget_matching": {
+      "pass": true,
+      "detail": {
+        "n_violations": 0,
+        "examples": []
+      }
+    },
+    "V5_reproduces_phase05": {
+      "pass": true,
+      "detail": {
+        "n_overlap": 36,
+        "max_abs_diff": 3.5904497153183e-09
+      }
+    },
+    "V6_classical_equal_effort": {
+      "pass": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    "V7_sensitivity_coverage": {
+      "pass": true,
+      "detail": {
+        "incomplete": []
+      }
+    },
+    "V8_paired_patient_sets": {
+      "pass": true,
+      "detail": "enforced by assertion inside patient_compare (a mismatch would have raised above)"
+    }
+  },
+  "design": {
+    "seeds": [
+      42,
+      43,
+      44,
+      123,
+      2024,
+      3407,
+      7777
+    ],
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget_mults": [
+      0.33,
+      1.0,
+      3.0
+    ],
+    "charged_mults": [
+      3.0
+    ],
+    "headline_budget_mult": 1.0,
+    "ref_budget": 30000,
+    "boot_n": 5000,
+    "robust_min_seed_wins": 6,
+    "robust_min_sens_share": 0.7,
+    "sens_seeds": [
+      42,
+      43,
+      44
+    ],
+    "sens_specs": [
+      {
+        "label": "BETA=0.5",
+        "over": {
+          "BETA": 0.5
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "BETA=2.0",
+        "over": {
+          "BETA": 2.0
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "RHO=0.25",
+        "over": {
+          "RHO": 0.25
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "RHO=1.0",
+        "over": {
+          "RHO": 1.0
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "GAP_FLOOR=0.05",
+        "over": {
+          "GAP_FLOOR": 0.05
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "GAP_FLOOR=0.2",
+        "over": {
+          "GAP_FLOOR": 0.2
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "SHOT_GRID=[20,100,500]",
+        "over": {
+          "SHOT_GRID": [
+            20,
+            100,
+            500
+          ]
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "SHOT_GRID=[10,50,100,500,1000]",
+        "over": {
+          "SHOT_GRID": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "EXPLORATION=thompson",
+        "over": {
+          "EXPLORATION_FORM": "thompson"
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "COST_EXPONENT=0.5",
+        "over": {
+          "COST_EXPONENT": 0.5
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "NOISE_MULT=0.5",
+        "over": {
+          "NOISE_MULT": 0.5
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "NOISE_MULT=2.0",
+        "over": {
+          "NOISE_MULT": 2.0
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "ALIGNMENT=off",
+        "over": {
+          "USE_ANCHOR_ALIGNMENT": false
+        },
+        "joint": "E",
+        "ref": "self"
+      },
+      {
+        "label": "LOOKAHEAD_EVERY=5",
+        "over": {
+          "LOOKAHEAD_EVERY": 5
+        },
+        "joint": "E_la",
+        "ref": "main"
+      },
+      {
+        "label": "LOOKAHEAD_EVERY=20",
+        "over": {
+          "LOOKAHEAD_EVERY": 20
+        },
+        "joint": "E_la",
+        "ref": "main"
+      }
+    ],
+    "inherited_from_04": {},
+    "phase05_exploratory_verdict": "D_LEANS_BETTER_INCONCLUSIVE",
+    "phase03_calibration_source": "phase02_csv",
+    "phase02_h1_holds": true
+  },
+  "caveats": [
+    "Shot noise is simulated (Gaussian, RMS sigma_hat from Phase 02) on top of exact gradients; no hardware shots were used.",
+    "The oracle is one-step greedy, not a multi-step optimum.",
+    "E and D+ share the estimator and calibration; they differ only in whether shots are chosen jointly with the pattern.",
+    "Folds partition patients but seeds reuse them: the patient bootstrap treats seeds as repeated measurements of the same patients; the crossed bootstrap is the conservative view.",
+    "Sensitivity is one-at-a-time, on SENS_SEEDS (a subset of the 7 seeds); it probes robustness, not a full factorial."
+  ],
+  "for_phase07": [
+    "camp_q_06_main_figures.png",
+    "camp_q_06_sensitivity_figure.png",
+    "camp_q_06_per_seed.csv",
+    "camp_q_06_sensitivity_table.csv",
+    "camp_q_06_by_budget.csv",
+    "camp_q_06_subclaims.csv",
+    "camp_q_06_secondary_family.csv",
+    "decision_logs_main/"
+  ]
+}

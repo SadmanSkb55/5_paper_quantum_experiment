@@ -1,0 +1,217 @@
+{
+  "notebook": "CAMP-Q_04_Controller_Integration",
+  "gate_passed": true,
+  "real_data_run": true,
+  "data_source": "real",
+  "phase03_calibration_source": "phase02_csv",
+  "checks": {
+    "I1_torch_matches_pennylane": {
+      "pass": true,
+      "detail": {
+        "max_abs_err": 3.885780586188048e-16
+      }
+    },
+    "I2_flatten_assign": {
+      "pass": true,
+      "detail": {
+        "roundtrip_exact": true,
+        "bad_length_rejected": true,
+        "n_params": 229
+      }
+    },
+    "I3_shot_noise_magnitude": {
+      "pass": true,
+      "detail": {
+        "rel_err_per_branch": {
+          "0": 0.0121,
+          "1": 0.0084,
+          "2": 0.0059,
+          "3": 0.0047
+        }
+      }
+    },
+    "I4_update_paths": {
+      "pass": true,
+      "detail": {
+        "both": "plain",
+        "image_only": "aligned",
+        "alignment_off": "plain",
+        "opt_steps": [
+          1,
+          1,
+          1
+        ],
+        "rotation_run_paths": [
+          "aligned",
+          "plain"
+        ]
+      }
+    },
+    "I5_budget_accounting": {
+      "pass": true,
+      "detail": {
+        "ROT": {
+          "spent": 30000,
+          "sum_logged": 30000
+        },
+        "E": {
+          "spent": 30000,
+          "sum_logged": 30000
+        }
+      }
+    },
+    "I6_decisions_logged": {
+      "pass": true,
+      "detail": {
+        "ROT": 180,
+        "E": 240
+      }
+    },
+    "I7_training_stable": {
+      "pass": true,
+      "detail": {
+        "ROT": {
+          "init": 1.6682,
+          "best": 1.0498
+        },
+        "E": {
+          "init": 1.6682,
+          "best": 1.0846
+        }
+      }
+    },
+    "I8_controller_overhead": {
+      "pass": true,
+      "detail": {
+        "overhead_frac": {
+          "E_bandit": 0.002,
+          "E_lookahead": 0.2285
+        },
+        "ms (decision, step)": {
+          "E_bandit": [
+            0.072,
+            36.214
+          ],
+          "E_lookahead": [
+            10.506,
+            45.972
+          ]
+        },
+        "lookahead_probe_calls": 18
+      }
+    }
+  },
+  "calibration": {
+    "reward_scale": 0.010705336415382178,
+    "floor": 0.10065294740572069,
+    "k": 0.22184121814579535,
+    "raw_intercept": 0.010131015821458774,
+    "raw_slope": 0.04921352606841036,
+    "fit_r2": 0.894241780981609
+  },
+  "pilot_shot_units_uncharged": 26400,
+  "budget": {
+    "total_shot_budget": 30000,
+    "fixed_shots": 100,
+    "aligned_step_cost_multiplier": 2,
+    "lookahead_probe_cost": 100
+  },
+  "results_single_seed": [
+    {
+      "policy": "ROT",
+      "steps": 180,
+      "shots_spent": 30000,
+      "test_f1_both": 0.6621096550508316,
+      "test_loss_both": 0.6537637383818725,
+      "test_f1_image_only": 0.592,
+      "test_loss_image_only": 0.8557072055984841,
+      "test_f1_clinical_only": 0.5367843137254902,
+      "test_loss_clinical_only": 0.9022792061360508,
+      "test_worst_f1": 0.5367843137254902,
+      "test_worst_loss": 0.9022792061360508,
+      "test_mean_ece": 0.14369133439633464,
+      "test_mean_brier": 0.42103249485578953,
+      "mean_decision_ms": 0.00200333080202755,
+      "mean_step_ms": 31.4693333325623
+    },
+    {
+      "policy": "E",
+      "steps": 240,
+      "shots_spent": 30000,
+      "test_f1_both": 0.6591093117408906,
+      "test_loss_both": 0.6189255128773375,
+      "test_f1_image_only": 0.6035353535353535,
+      "test_loss_image_only": 0.9019354840564351,
+      "test_f1_clinical_only": 0.5477146042363433,
+      "test_loss_clinical_only": 0.8656112941145063,
+      "test_worst_f1": 0.5477146042363433,
+      "test_worst_loss": 0.9019354840564351,
+      "test_mean_ece": 0.12385956178025337,
+      "test_mean_brier": 0.42124429892307275,
+      "mean_decision_ms": 0.06272083483054303,
+      "mean_step_ms": 35.15324666853606
+    }
+  ],
+  "shot_units_per_pattern": {
+    "ROT": {
+      "both": 6000,
+      "image_only": 12000,
+      "clinical_only": 12000
+    },
+    "E": {
+      "both": 200,
+      "image_only": 600,
+      "clinical_only": 29200
+    }
+  },
+  "overhead": {
+    "fraction": {
+      "E_bandit": 0.0019783499306583597,
+      "E_lookahead": 0.228526495459082
+    },
+    "ms_decision_step": {
+      "E_bandit": [
+        0.07164333461939047,
+        36.213681669323705
+      ],
+      "E_lookahead": [
+        10.505825000776289,
+        45.97202166720914
+      ]
+    }
+  },
+  "foundation_sanity": {
+    "foundation_pqfa_f1": 0.6545115723478194,
+    "rot_both_f1_single_fold": 0.6621096550508316
+  },
+  "config": {
+    "fold_index": 0,
+    "lr": 0.02,
+    "batch_size": 16,
+    "use_anchor_alignment": true,
+    "tau": 0.2,
+    "noise_mult": 1.0,
+    "shot_noise_batch_averaging": false,
+    "exploration_form": "ucb",
+    "beta": 1.0,
+    "prior_sd": 1.0,
+    "rho": 0.5,
+    "gap_floor": 0.1,
+    "cost_exponent": 0.0,
+    "lookahead_enabled": false,
+    "lookahead_every": 10,
+    "lookahead_shots": 100,
+    "seed": 42
+  },
+  "reusable_for_phase05": [
+    "run_training(policy_name, seed, data, rel, calib, budget, max_steps)",
+    "policies ROT, A, B, C, D, E",
+    "eval_patterns",
+    "calib dict"
+  ],
+  "open_items_for_phase05": [
+    "Pilot cost is uncharged here; Phase 05 should decide whether to charge it to E (fair accounting) or report it separately.",
+    "Phase 06: calibrate/sweep NOISE_MULT, SHOT_NOISE_BATCH_AVERAGING and the pilot-fit k/floor across seeds.",
+    "Aligned steps cost 2x; check Phase 05 conclusions are not an artefact of this cost model (sensitivity run with alignment off)."
+  ]
+}

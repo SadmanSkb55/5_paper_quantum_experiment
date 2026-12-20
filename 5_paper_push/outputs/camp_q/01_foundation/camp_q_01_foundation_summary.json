@@ -1,0 +1,143 @@
+{
+  "notebook": "CAMP-Q_01_Foundation_Baseline",
+  "main_results": [
+    {
+      "method": "NoQ_RealWeightedFusion",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6346846846846848,
+      "macro_f1": 0.6364525162175827,
+      "weighted_f1": 0.6981062687338933,
+      "macro_precision": 0.6602296096535193,
+      "macro_recall": 0.6346846846846848
+    },
+    {
+      "method": "PQFA_on_16D_fused",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6527740240240241,
+      "macro_f1": 0.6545115723478194,
+      "weighted_f1": 0.7047862535038942,
+      "macro_precision": 0.6577721432813514,
+      "macro_recall": 0.6527740240240241
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "accuracy": 0.6931216931216931,
+      "balanced_accuracy": 0.6397522522522523,
+      "macro_f1": 0.6391581831035701,
+      "weighted_f1": 0.6910623717693354,
+      "macro_precision": 0.6404761904761905,
+      "macro_recall": 0.6397522522522523
+    },
+    {
+      "method": "ANGA_Align_real",
+      "accuracy": 0.671957671957672,
+      "balanced_accuracy": 0.6085022522522523,
+      "macro_f1": 0.610294438019885,
+      "weighted_f1": 0.6678464577933837,
+      "macro_precision": 0.6152734877734878,
+      "macro_recall": 0.6085022522522523
+    }
+  ],
+  "missing_modality_results": [
+    {
+      "method": "ANGA_Align_real",
+      "modality": "both",
+      "accuracy": 0.6718349928876245,
+      "balanced_accuracy": 0.6048571428571428,
+      "macro_f1": 0.6061412139975607,
+      "weighted_f1": 0.6666876246915354
+    },
+    {
+      "method": "ANGA_Align_real",
+      "modality": "clinical_only",
+      "accuracy": 0.6136557610241821,
+      "balanced_accuracy": 0.5377142857142857,
+      "macro_f1": 0.5251331032139216,
+      "weighted_f1": 0.6025634458117969
+    },
+    {
+      "method": "ANGA_Align_real",
+      "modality": "image_only",
+      "accuracy": 0.5978662873399715,
+      "balanced_accuracy": 0.530047619047619,
+      "macro_f1": 0.5314095154064463,
+      "weighted_f1": 0.5965000385540162
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "modality": "both",
+      "accuracy": 0.6930298719772404,
+      "balanced_accuracy": 0.6371904761904762,
+      "macro_f1": 0.6360569182451534,
+      "weighted_f1": 0.6907267454140519
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "modality": "clinical_only",
+      "accuracy": 0.6453769559032716,
+      "balanced_accuracy": 0.5789047619047618,
+      "macro_f1": 0.5491406147941886,
+      "weighted_f1": 0.624355848396932
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "modality": "image_only",
+      "accuracy": 0.6135135135135135,
+      "balanced_accuracy": 0.5462857142857143,
+      "macro_f1": 0.5435172529479166,
+      "weighted_f1": 0.6072372899809971
+    }
+  ],
+  "gate_check": [
+    {
+      "method": "NoQ_RealWeightedFusion",
+      "new_macro_f1": 0.6364525162175827,
+      "prior_macro_f1": 0.6364525162175827,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "method": "PQFA_on_16D_fused",
+      "new_macro_f1": 0.6545115723478194,
+      "prior_macro_f1": 0.6545115723478194,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "method": "ANGA_NoAlign_real",
+      "new_macro_f1": 0.6391581831035701,
+      "prior_macro_f1": 0.6391581831035701,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "method": "ANGA_Align_real",
+      "new_macro_f1": 0.610294438019885,
+      "prior_macro_f1": 0.610294438019885,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    }
+  ],
+  "gate_passed": true,
+  "headline_both_modality_macro_f1": 0.6545115723478194,
+  "mean_tuned_alpha": 0.55,
+  "quantum_branch_params": 64,
+  "fused_dim": 16,
+  "n_patients": 189,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ],
+  "frozen_components": [
+    "ImageExpertMLP (512-D in, hidden=128)",
+    "HistGradientBoostingClassifier clinical expert (14-D in)",
+    "16-D fused representation: 10-D image PCA + 6-D clinical PCA",
+    "PQFA: K=4 branches, 4-qubit amplitude embedding, alternating Basic/StronglyEntangling",
+    "ANGA: two-branch encoder, anchor-gradient alignment, tau=0.2",
+    "masked both/image_only/clinical_only training harness"
+  ]
+}

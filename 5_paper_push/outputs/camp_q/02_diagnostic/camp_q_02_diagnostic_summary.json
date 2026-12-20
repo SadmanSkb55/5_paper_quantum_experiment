@@ -1,0 +1,124 @@
+{
+  "notebook": "CAMP-Q_02_GradientUncertainty_Diagnostic",
+  "foundation_gate_passed": true,
+  "shot_levels": [
+    10,
+    50,
+    100,
+    500
+  ],
+  "ground_truth_shots": 5000,
+  "n_repeats": 20,
+  "n_patients_sampled": 10,
+  "gradient_error_summary": [
+    {
+      "pattern": "both",
+      "shots": 10,
+      "mean": 0.6345959335442363,
+      "std": 0.08715268677085508
+    },
+    {
+      "pattern": "both",
+      "shots": 50,
+      "mean": 0.28717404337689245,
+      "std": 0.026251361146784724
+    },
+    {
+      "pattern": "both",
+      "shots": 100,
+      "mean": 0.1998663223629209,
+      "std": 0.023198939049388072
+    },
+    {
+      "pattern": "both",
+      "shots": 500,
+      "mean": 0.09339125497150158,
+      "std": 0.012564158456224007
+    },
+    {
+      "pattern": "clinical_only",
+      "shots": 10,
+      "mean": 0.6329338145068478,
+      "std": 0.03828958918624848
+    },
+    {
+      "pattern": "clinical_only",
+      "shots": 50,
+      "mean": 0.28523780723520936,
+      "std": 0.027642988829759983
+    },
+    {
+      "pattern": "clinical_only",
+      "shots": 100,
+      "mean": 0.20272029552071585,
+      "std": 0.02190962634379291
+    },
+    {
+      "pattern": "clinical_only",
+      "shots": 500,
+      "mean": 0.09436423164595051,
+      "std": 0.012473873950491245
+    },
+    {
+      "pattern": "image_only",
+      "shots": 10,
+      "mean": 0.6239989462934634,
+      "std": 0.0731944795747621
+    },
+    {
+      "pattern": "image_only",
+      "shots": 50,
+      "mean": 0.2829570907675593,
+      "std": 0.026502630818552926
+    },
+    {
+      "pattern": "image_only",
+      "shots": 100,
+      "mean": 0.20703251262979436,
+      "std": 0.0299773136868933
+    },
+    {
+      "pattern": "image_only",
+      "shots": 500,
+      "mean": 0.09434780908504373,
+      "std": 0.012452039894858801
+    }
+  ],
+  "flip_rate_summary": [
+    {
+      "shots": 10,
+      "flip_rate": 0.5599999999999999
+    },
+    {
+      "shots": 50,
+      "flip_rate": 0.41500000000000004
+    },
+    {
+      "shots": 100,
+      "flip_rate": 0.35
+    },
+    {
+      "shots": 500,
+      "flip_rate": 0.25
+    }
+  ],
+  "ground_truth_best_pattern_counts": {
+    "clinical_only": 20,
+    "both": 16,
+    "image_only": 4
+  },
+  "flip_rate_at_lowest_shots": 0.5599999999999999,
+  "flip_rate_at_highest_shots": 0.25,
+  "h1_holds": true,
+  "patterns": [
+    "both",
+    "image_only",
+    "clinical_only"
+  ],
+  "circuit": {
+    "n_qubits": 4,
+    "n_layers": 2,
+    "ansatz": "BasicEntanglerLayers",
+    "diff_method": "parameter-shift"
+  }
+}

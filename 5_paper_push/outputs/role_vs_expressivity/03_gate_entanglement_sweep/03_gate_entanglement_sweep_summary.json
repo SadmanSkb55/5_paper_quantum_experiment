@@ -1,0 +1,143 @@
+{
+  "architecture": "GateEntanglementSweep",
+  "grid": {
+    "qubit_counts": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "gate_sets": [
+      "RY_only",
+      "RX_RY",
+      "RX_RY_RZ",
+      "H_then_RX_RY_RZ"
+    ],
+    "topologies": [
+      "linear",
+      "ring",
+      "all_to_all",
+      "stride2"
+    ],
+    "roles": [
+      "FusionReplacement",
+      "Augmentation"
+    ]
+  },
+  "best_per_role": [
+    {
+      "role": "Augmentation",
+      "n_qubits": 2,
+      "gate_set": "RY_only",
+      "topology": "linear",
+      "n_params": 797,
+      "train_seconds": 2.0525572299957275,
+      "both_accuracy": 0.8421052631578947,
+      "both_macro_f1": 0.8168831168831169,
+      "image_only_accuracy": 0.631578947368421,
+      "image_only_macro_f1": 0.5892121887774061,
+      "clinical_only_accuracy": 0.631578947368421,
+      "clinical_only_macro_f1": 0.5944258639910813,
+      "meyer_wallach_entropy": 0.5839476694148699
+    },
+    {
+      "role": "FusionReplacement",
+      "n_qubits": 8,
+      "gate_set": "RX_RY",
+      "topology": "linear",
+      "n_params": 693,
+      "train_seconds": 2.9869070053100586,
+      "both_accuracy": 0.6842105263157895,
+      "both_macro_f1": 0.6566472742943332,
+      "image_only_accuracy": 0.6052631578947368,
+      "image_only_macro_f1": 0.6118922305764412,
+      "clinical_only_accuracy": 0.7105263157894737,
+      "clinical_only_macro_f1": 0.6529470529470529,
+      "meyer_wallach_entropy": 0.6864993747267586
+    }
+  ],
+  "role_level_summary": {
+    "('both_accuracy', 'mean')": {
+      "Augmentation": 0.7132963989,
+      "FusionReplacement": 0.4906509695
+    },
+    "('both_accuracy', 'std')": {
+      "Augmentation": 0.0594805069,
+      "FusionReplacement": 0.106023913
+    },
+    "('both_accuracy', 'max')": {
+      "Augmentation": 0.8421052632,
+      "FusionReplacement": 0.6842105263
+    },
+    "('both_macro_f1', 'mean')": {
+      "Augmentation": 0.6702456333,
+      "FusionReplacement": 0.4034519025
+    },
+    "('both_macro_f1', 'std')": {
+      "Augmentation": 0.0701743698,
+      "FusionReplacement": 0.1102532575
+    },
+    "('both_macro_f1', 'max')": {
+      "Augmentation": 0.8168831169,
+      "FusionReplacement": 0.6566472743
+    },
+    "('image_only_macro_f1', 'mean')": {
+      "Augmentation": 0.6140617379,
+      "FusionReplacement": 0.4165778834
+    },
+    "('image_only_macro_f1', 'std')": {
+      "Augmentation": 0.0629169118,
+      "FusionReplacement": 0.0922846072
+    },
+    "('image_only_macro_f1', 'max')": {
+      "Augmentation": 0.7314871795,
+      "FusionReplacement": 0.6500189665
+    },
+    "('clinical_only_macro_f1', 'mean')": {
+      "Augmentation": 0.6345193104,
+      "FusionReplacement": 0.5170228795
+    },
+    "('clinical_only_macro_f1', 'std')": {
+      "Augmentation": 0.0471429563,
+      "FusionReplacement": 0.0892316334
+    },
+    "('clinical_only_macro_f1', 'max')": {
+      "Augmentation": 0.7736898396,
+      "FusionReplacement": 0.6736796537
+    },
+    "('meyer_wallach_entropy', 'mean')": {
+      "Augmentation": 0.6048130274,
+      "FusionReplacement": 0.5038893841
+    },
+    "('meyer_wallach_entropy', 'std')": {
+      "Augmentation": 0.2454006155,
+      "FusionReplacement": 0.2966351937
+    },
+    "('meyer_wallach_entropy', 'max')": {
+      "Augmentation": 0.9894797149,
+      "FusionReplacement": 0.9525122123
+    }
+  },
+  "degradation_by_role": [
+    {
+      "role": "Augmentation",
+      "degradation_image_only": 0.05618389533030592,
+      "degradation_clinical_only": 0.03572632280386033
+    },
+    {
+      "role": "FusionReplacement",
+      "degradation_image_only": -0.013125980914452853,
+      "degradation_clinical_only": -0.1135709769680187
+    }
+  ],
+  "n_patients_screened": 189,
+  "screen_fold_only": 1,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

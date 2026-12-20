@@ -1,0 +1,85 @@
+{
+  "retrofit_table": [
+    {
+      "architecture": "QCMM_ccry",
+      "role": "FusionReplacement",
+      "n_qubits": 4,
+      "n_params": 193.0,
+      "meyer_wallach_entropy": 0.0013709454286619516,
+      "original_macro_f1_both": 0.386,
+      "note": NaN
+    },
+    {
+      "architecture": "PQFA_K8",
+      "role": "Augmentation",
+      "n_qubits": 4,
+      "n_params": 313.0,
+      "meyer_wallach_entropy": 0.8844965214536955,
+      "original_macro_f1_both": 0.502,
+      "note": NaN
+    },
+    {
+      "architecture": "QEMFN",
+      "role": "FusionReplacement",
+      "n_qubits": 2,
+      "n_params": 77.0,
+      "meyer_wallach_entropy": 0.0011334419250488281,
+      "original_macro_f1_both": 0.331,
+      "note": NaN
+    },
+    {
+      "architecture": "QCMFM",
+      "role": "FusionReplacement",
+      "n_qubits": 5,
+      "n_params": 75.0,
+      "meyer_wallach_entropy": 0.8803566882936765,
+      "original_macro_f1_both": 0.393,
+      "note": NaN
+    },
+    {
+      "architecture": "QRepair_E4Equivalent",
+      "role": "FusionReplacement",
+      "n_qubits": 8,
+      "n_params": 669.0,
+      "meyer_wallach_entropy": 0.32013960741913844,
+      "original_macro_f1_both": 0.433,
+      "note": NaN
+    },
+    {
+      "architecture": "QRepair_QuantumResidual",
+      "role": "Residual/Correction",
+      "n_qubits": 6,
+      "n_params": NaN,
+      "meyer_wallach_entropy": NaN,
+      "original_macro_f1_both": NaN,
+      "note": "Measured separately in Notebook 03b via its own fidelity-kernel circuit; entropy for a kernel-based (non-variational) circuit is not directly comparable to the VQC-based entries above and is flagged for Notebook 6 to treat as a distinct category."
+    },
+    {
+      "architecture": "mmQFL_NoOpGate",
+      "role": "FusionReplacement",
+      "n_qubits": 4,
+      "n_params": 29.0,
+      "meyer_wallach_entropy": 0.0959372288562288,
+      "original_macro_f1_both": 0.251,
+      "note": NaN
+    },
+    {
+      "architecture": "GatedMoE_Fixed",
+      "role": "Augmentation",
+      "n_qubits": 8,
+      "n_params": 581.0,
+      "meyer_wallach_entropy": 0.49556952045057323,
+      "original_macro_f1_both": 0.579,
+      "note": NaN
+    }
+  ],
+  "n_architectures_retrofitted": 8,
+  "note": "Entanglement entropy measured on briefly-retrained (30-epoch, full-cohort, diagnostic-only) reconstructions of each architecture's original circuit -- not the original notebooks' exact trained weights, which were never checkpointed to disk. original_macro_f1_both values are copied from each architecture's own prior summary JSON for reference and are NOT re-derived by this notebook's quick training.",
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

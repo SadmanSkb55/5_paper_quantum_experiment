@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Evaluation checklist resolved against available artifacts}
+\label{tab:table8_evidence_checklist}
+\begin{tabular}{lrrr}
+\toprule
+item & phase & artifact & available \\
+\midrule
+Macro-F1 / balanced accuracy per pattern, every method & 06 & camp\_q\_06\_main\_summary\_table.csv & True \\
+Worst-pattern loss (primary metric) & 06 & validation\_summary.primary & True \\
+ECE and Brier & 06 & main\_summary\_table.csv & True \\
+Gradient-estimation error vs shots, by pattern & 02 & gradient\_error\_summary & True \\
+Naive-selection flip rate vs shots (H1) & 02 & flip\_rate\_summary & True \\
+Pattern-selection accuracy vs full-information oracle & 06 & main\_summary\_table.csv:oracle\_acc & True \\
+Total shots / circuit evaluations per method & 05/06 & runs csv: shots\_spent, param\_shift\_execs & True \\
+Wall-clock incl. controller overhead & 04/06 & overhead\_frac, wall\_s & True \\
+Performance under simulated depolarizing noise (2-3 levels) & 06 & all\_runs.csv: noise*\_worst\_loss & True \\
+Performance across total shot budgets (tight vs generous) & 06 & by\_budget & True \\
+Bootstrap 95\% CIs on every headline comparison & 06 & primary / secondary\_family & True \\
+Per-seed breakdown of the headline E-vs-D comparison & 06 & camp\_q\_06\_per\_seed.csv & True \\
+Hyper-parameter sensitivity table for controller knobs & 06 & sensitivity.table & True \\
+Classical (no-quantum) control with identical masked training & 06 & E\_vs\_classical\_controls & True \\
+Fixed-shot quantum baseline & 06 & policy FIXED & True \\
+Controller unit tests on a toy bandit & 03 & unit\_tests & True \\
+Backbone reproduces prior numbers (gate) & 01 & gate\_passed & True \\
+Controller decision log (what did the controller do?) & 06 & decision\_logs\_*/log\_E\_*.csv & True \\
+\bottomrule
+\end{tabular}
+\end{table}

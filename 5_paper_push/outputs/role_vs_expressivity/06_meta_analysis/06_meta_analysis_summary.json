@@ -1,0 +1,213 @@
+{
+  "primary_evidence_tier": "screen_only",
+  "primary_screen_configuration_count": 76,
+  "primary_screen_row_count": 152,
+  "evidence_tier_counts": {
+    "screen_only": 152,
+    "seeded_cv": 60,
+    "historical_diagnostic": 9
+  },
+  "model_comparison": [
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "both_macro_f1",
+      "model": "role_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.6686955646314281,
+      "grouped_oof_rmse": 0.09320739808091662
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "both_macro_f1",
+      "model": "expressivity_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.003139499437459725,
+      "grouped_oof_rmse": 0.16167912628224945
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "both_macro_f1",
+      "model": "role_plus_expressivity",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.6682803541984201,
+      "grouped_oof_rmse": 0.09326578632157789
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "both_accuracy",
+      "model": "role_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.6207121971695523,
+      "grouped_oof_rmse": 0.08640767805635029
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "both_accuracy",
+      "model": "expressivity_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": -0.0072106444086545984,
+      "grouped_oof_rmse": 0.14080823344509721
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "both_accuracy",
+      "model": "role_plus_expressivity",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.6397301819424589,
+      "grouped_oof_rmse": 0.08421352310946405
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "image_only_degradation",
+      "model": "role_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.12433112127463897,
+      "grouped_oof_rmse": 0.0834736351025766
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "image_only_degradation",
+      "model": "expressivity_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": -0.01462518877600627,
+      "grouped_oof_rmse": 0.08985291868842933
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "image_only_degradation",
+      "model": "role_plus_expressivity",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.12086757252418912,
+      "grouped_oof_rmse": 0.08363855456593053
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "clinical_only_degradation",
+      "model": "role_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.31668162834971725,
+      "grouped_oof_rmse": 0.10786102000873529
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "clinical_only_degradation",
+      "model": "expressivity_only",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": -0.006572988511903466,
+      "grouped_oof_rmse": 0.13091084021156724
+    },
+    {
+      "evidence_tier": "screen_only",
+      "outcome": "clinical_only_degradation",
+      "model": "role_plus_expressivity",
+      "n_rows": 152,
+      "n_configurations": 76,
+      "grouped_oof_r2": 0.34664374672671106,
+      "grouped_oof_rmse": 0.10546977034581526
+    }
+  ],
+  "paired_role_effects": [
+    {
+      "outcome": "both_macro_f1",
+      "n_paired_configurations": 76,
+      "augmentation_minus_replacement_mean": 0.2667937307572504,
+      "bootstrap_ci_low": 0.23785600827218148,
+      "bootstrap_ci_high": 0.2976968023439879
+    },
+    {
+      "outcome": "both_accuracy",
+      "n_paired_configurations": 76,
+      "augmentation_minus_replacement_mean": 0.2226454293628809,
+      "bootstrap_ci_low": 0.19666724376731304,
+      "bootstrap_ci_high": 0.2489612188365651
+    },
+    {
+      "outcome": "image_only_degradation",
+      "n_paired_configurations": 76,
+      "augmentation_minus_replacement_mean": 0.06930987624475873,
+      "bootstrap_ci_low": 0.04389030674684668,
+      "bootstrap_ci_high": 0.09499658890745771
+    },
+    {
+      "outcome": "clinical_only_degradation",
+      "n_paired_configurations": 76,
+      "augmentation_minus_replacement_mean": 0.14929729977187903,
+      "bootstrap_ci_low": 0.11580996354923034,
+      "bootstrap_ci_high": 0.18379650613678905
+    }
+  ],
+  "expressivity_correlations": [
+    {
+      "outcome": "both_macro_f1",
+      "n_rows": 152,
+      "spearman_rho": 0.07893459821886256,
+      "spearman_p": 0.333720604385954,
+      "pearson_r": 0.1119979819810614,
+      "pearson_p": 0.16952506793476427
+    },
+    {
+      "outcome": "both_accuracy",
+      "n_rows": 152,
+      "spearman_rho": 0.0052587024291574636,
+      "spearman_p": 0.9487322448705309,
+      "pearson_r": 0.0036991834243302163,
+      "pearson_p": 0.963923768337284
+    },
+    {
+      "outcome": "image_only_degradation",
+      "n_rows": 152,
+      "spearman_rho": 0.04962891514388557,
+      "spearman_p": 0.5437249889803348,
+      "pearson_r": 0.038123789472092384,
+      "pearson_p": 0.6409927523984447
+    },
+    {
+      "outcome": "clinical_only_degradation",
+      "n_rows": 152,
+      "spearman_rho": -0.08234855889167594,
+      "spearman_p": 0.3131691596212999,
+      "pearson_r": -0.07617507202383306,
+      "pearson_p": 0.3509475971259526
+    }
+  ],
+  "screen_verdicts": {
+    "both_accuracy": "Role-only model had higher grouped OOF R2 than expressivity-only in this screen.",
+    "both_macro_f1": "Role-only model had higher grouped OOF R2 than expressivity-only in this screen.",
+    "clinical_only_degradation": "Role-only model had higher grouped OOF R2 than expressivity-only in this screen.",
+    "image_only_degradation": "Role-only model had higher grouped OOF R2 than expressivity-only in this screen."
+  },
+  "limitations": [
+    "Gate/entanglement observations are a single-fold, single-seed screening study.",
+    "The Notebook 3 grid is the primary role-versus-expressivity comparison because both roles and expressivity are measured for each configuration.",
+    "Seeded results from Notebooks 1-2 and full-cohort retrofit diagnostics are retained descriptively and are not treated as exchangeable with screen observations.",
+    "Meyer-Wallach entropy is a proxy for expressivity and does not capture every circuit property.",
+    "Regression and correlation results are predictive associations, not causal effects."
+  ],
+  "notebook5_summary": {
+    "n_robustness_rows": 437,
+    "n_analysis_rows": 221,
+    "analysis_tiers": {
+      "screen_only": 304,
+      "seeded_cv": 120,
+      "historical_diagnostic": 13
+    },
+    "roles": [
+      "Augmentation",
+      "FusionReplacement",
+      "Residual/Correction"
+    ],
+    "warning": "Seeded CV, single-fold screening, and historical full-cohort diagnostics are separate evidence tiers. Do not pool them as if they were exchangeable.",
+    "retrofit_note": "Entanglement entropy measured on briefly-retrained (30-epoch, full-cohort, diagnostic-only) reconstructions of each architecture's original circuit -- not the original notebooks' exact trained weights, which were never checkpointed to disk. original_macro_f1_both values are copied from each architecture's own prior summary JSON for reference and are NOT re-derived by this notebook's quick training."
+  }
+}

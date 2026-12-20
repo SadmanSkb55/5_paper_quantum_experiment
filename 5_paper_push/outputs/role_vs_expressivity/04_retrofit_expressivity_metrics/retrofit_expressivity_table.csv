@@ -1,0 +1,9 @@
+architecture,role,n_qubits,n_params,meyer_wallach_entropy,original_macro_f1_both,note
+QCMM_ccry,FusionReplacement,4,193.0,0.0013709454286619516,0.386,
+PQFA_K8,Augmentation,4,313.0,0.8844965214536955,0.502,
+QEMFN,FusionReplacement,2,77.0,0.0011334419250488281,0.331,
+QCMFM,FusionReplacement,5,75.0,0.8803566882936765,0.393,
+QRepair_E4Equivalent,FusionReplacement,8,669.0,0.32013960741913844,0.433,
+QRepair_QuantumResidual,Residual/Correction,6,,,,Measured separately in Notebook 03b via its own fidelity-kernel circuit; entropy for a kernel-based (non-variational) circuit is not directly comparable to the VQC-based entries above and is flagged for Notebook 6 to treat as a distinct category.
+mmQFL_NoOpGate,FusionReplacement,4,29.0,0.0959372288562288,0.251,
+GatedMoE_Fixed,Augmentation,8,581.0,0.49556952045057323,0.579,

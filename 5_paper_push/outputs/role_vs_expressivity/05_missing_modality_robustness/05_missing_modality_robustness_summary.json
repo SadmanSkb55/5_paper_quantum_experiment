@@ -1,0 +1,16 @@
+{
+  "n_robustness_rows": 437,
+  "n_analysis_rows": 221,
+  "analysis_tiers": {
+    "screen_only": 304,
+    "seeded_cv": 120,
+    "historical_diagnostic": 13
+  },
+  "roles": [
+    "Augmentation",
+    "FusionReplacement",
+    "Residual/Correction"
+  ],
+  "warning": "Seeded CV, single-fold screening, and historical full-cohort diagnostics are separate evidence tiers. Do not pool them as if they were exchangeable.",
+  "retrofit_note": "Entanglement entropy measured on briefly-retrained (30-epoch, full-cohort, diagnostic-only) reconstructions of each architecture's original circuit -- not the original notebooks' exact trained weights, which were never checkpointed to disk. original_macro_f1_both values are copied from each architecture's own prior summary JSON for reference and are NOT re-derived by this notebook's quick training."
+}

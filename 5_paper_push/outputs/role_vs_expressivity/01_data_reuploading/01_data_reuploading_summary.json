@@ -1,0 +1,99 @@
+{
+  "architecture": "DataReuploading",
+  "n_reuploads": 3,
+  "pooled_results": [
+    {
+      "role": "Augmentation",
+      "condition": "both",
+      "accuracy": 0.7566137566137566,
+      "balanced_accuracy": 0.7212462462462462,
+      "macro_f1": 0.7147071002783455,
+      "weighted_f1": 0.7515742295904081
+    },
+    {
+      "role": "Augmentation",
+      "condition": "clinical_only",
+      "accuracy": 0.6455026455026455,
+      "balanced_accuracy": 0.5705518018018019,
+      "macro_f1": 0.5730530744586285,
+      "weighted_f1": 0.643416325150244
+    },
+    {
+      "role": "Augmentation",
+      "condition": "image_only",
+      "accuracy": 0.7301587301587301,
+      "balanced_accuracy": 0.6916741741741742,
+      "macro_f1": 0.6835612998917785,
+      "weighted_f1": 0.7219516094849366
+    },
+    {
+      "role": "FusionReplacement",
+      "condition": "both",
+      "accuracy": 0.37566137566137564,
+      "balanced_accuracy": 0.3175037537537538,
+      "macro_f1": 0.3143330929571534,
+      "weighted_f1": 0.3685064259061522
+    },
+    {
+      "role": "FusionReplacement",
+      "condition": "clinical_only",
+      "accuracy": 0.582010582010582,
+      "balanced_accuracy": 0.5178303303303304,
+      "macro_f1": 0.495752414987437,
+      "weighted_f1": 0.564085331701176
+    },
+    {
+      "role": "FusionReplacement",
+      "condition": "image_only",
+      "accuracy": 0.4708994708994709,
+      "balanced_accuracy": 0.4162199699699699,
+      "macro_f1": 0.4137294618660473,
+      "weighted_f1": 0.46394262854193163
+    }
+  ],
+  "robustness_degradation": [
+    {
+      "architecture": "DataReuploading",
+      "role": "FusionReplacement",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.3143330929571534,
+      "missing_macro_f1": 0.4137294618660473,
+      "complete_minus_missing": -0.09939636890889392
+    },
+    {
+      "architecture": "DataReuploading",
+      "role": "FusionReplacement",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.3143330929571534,
+      "missing_macro_f1": 0.495752414987437,
+      "complete_minus_missing": -0.1814193220302836
+    },
+    {
+      "architecture": "DataReuploading",
+      "role": "Augmentation",
+      "missing_modality": "image_only",
+      "complete_macro_f1": 0.7147071002783455,
+      "missing_macro_f1": 0.6835612998917785,
+      "complete_minus_missing": 0.031145800386567002
+    },
+    {
+      "architecture": "DataReuploading",
+      "role": "Augmentation",
+      "missing_modality": "clinical_only",
+      "complete_macro_f1": 0.7147071002783455,
+      "missing_macro_f1": 0.5730530744586285,
+      "complete_minus_missing": 0.14165402581971698
+    }
+  ],
+  "meyer_wallach_entropy_fusion_replacement": 0.7130195024312243,
+  "n_patients": 189,
+  "n_seeds": 3,
+  "n_folds": 5,
+  "classes": [
+    "control",
+    "CBFB_MYH11",
+    "NPM1",
+    "RUNX1_RUNX1T1",
+    "PML_RARA"
+  ]
+}

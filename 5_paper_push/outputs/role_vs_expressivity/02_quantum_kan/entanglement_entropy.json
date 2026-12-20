@@ -1,0 +1,8 @@
+{
+  "architecture": "QuantumKAN",
+  "role": "FusionReplacement",
+  "n_layers": 2,
+  "n_basis": 3,
+  "n_qubits": 12,
+  "meyer_wallach_entropy": 0.7544447109370739
+}

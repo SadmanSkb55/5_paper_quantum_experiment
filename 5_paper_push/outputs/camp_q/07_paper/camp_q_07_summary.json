@@ -1,0 +1,155 @@
+{
+  "notebook": "CAMP-Q_07_Paper_Figures_and_Tables",
+  "stamp": "PAPER-READY INPUTS",
+  "paper_ready_inputs": true,
+  "blockers": [],
+  "context_flags": [],
+  "verdict": "NULL_LEANS_D",
+  "h1_holds": true,
+  "headline_claim": "We find no measurable benefit of coupling pattern and shot decisions: E - D+ = +0.0008 (95% CI [-0.0016, +0.0028]). B does not beat A, C does not beat A, D does not beat A, B+ does not beat A, D+ does not beat A.",
+  "phases_found": {
+    "foundation": true,
+    "diagnostic": true,
+    "controller": true,
+    "integration": true,
+    "baselines": true,
+    "validation": true
+  },
+  "figures": {
+    "fig1_h1_flip_rate.png": {
+      "placeholder": false,
+      "title": "H1 flip rate"
+    },
+    "fig2_controller.png": {
+      "placeholder": false,
+      "title": "Controller schematic + toy validation"
+    },
+    "fig3_main_result.png": {
+      "placeholder": false,
+      "title": "Primary E vs D+ result"
+    },
+    "fig4_sensitivity.png": {
+      "placeholder": false,
+      "title": "Sensitivity of the E vs D+ effect"
+    },
+    "fig5_subclaims_controls.png": {
+      "placeholder": false,
+      "title": "Sub-claims and controls"
+    },
+    "fig6_controller_narrative.png": {
+      "placeholder": false,
+      "title": "What the controller did"
+    }
+  },
+  "tables": {
+    "table_h1_flip_rate": {
+      "caption": "Naive-selection flip rate vs shot count (Phase 02)",
+      "rows": 4
+    },
+    "table_h1_gradient_error": {
+      "caption": "Gradient-estimation error to the high-shot reference, by pattern and shots (Phase 02)",
+      "rows": 12
+    },
+    "table_controller_unit_tests": {
+      "caption": "Controller unit-test suite (Phase 03 gate)",
+      "rows": 7
+    },
+    "table_controller_hparams": {
+      "caption": "Controller hyper-parameters (Phase 03)",
+      "rows": 11
+    },
+    "table1_backbone_reproduction": {
+      "caption": "Frozen backbone reproduction, 5-fold pooled OOF, both-modality (Phase 01)",
+      "rows": 4
+    },
+    "table1b_gate_check": {
+      "caption": "Reproduction vs Priority-0 (tolerance band)",
+      "rows": 4
+    },
+    "table1c_missing_modality": {
+      "caption": "ANGA missing-modality stress test (Phase 01)",
+      "rows": 6
+    },
+    "table2_integration_checks": {
+      "caption": "Integration gate checks (Phase 04): simulator == PennyLane, update paths, budget accounting, overhead",
+      "rows": 8
+    },
+    "table2b_pilot_calibration": {
+      "caption": "Pilot calibration of reward noise: var = floor^2 + k^2 * sigma_hat^2 (Phase 04)",
+      "rows": 6
+    },
+    "table_sensitivity": {
+      "caption": "Sensitivity of the joint-vs-independent effect to controller and simulation settings (Phase 06)",
+      "rows": 17
+    },
+    "table_comparison_family": {
+      "caption": "Paired patient-level comparisons with Holm-adjusted p-values (Phase 06)",
+      "rows": 18
+    },
+    "table3_main_comparison": {
+      "caption": "Comparison matrix at the reference shot budget (means over 5 folds x seeds, Phase 06)",
+      "rows": 10
+    },
+    "table3b_worst_loss_by_budget": {
+      "caption": "Worst-pattern test loss by total shot budget (Phase 06)",
+      "rows": 10
+    },
+    "table4_per_seed": {
+      "caption": "Per-seed pooled worst-pattern loss and E - D+ (Phase 06)",
+      "rows": 7
+    },
+    "table5_quantum_vs_classical": {
+      "caption": "Quantum E vs parameter-matched classical controls (negative = quantum better)",
+      "rows": 2
+    },
+    "table6_prior_architecture_evidence": {
+      "caption": "Supporting evidence: architecture is not the primary lever (prior project phases)",
+      "rows": 14
+    },
+    "table7_novelty": {
+      "caption": "Positioning against the nearest prior work",
+      "rows": 4
+    },
+    "table8_evidence_checklist": {
+      "caption": "Evaluation checklist resolved against available artifacts",
+      "rows": 18
+    }
+  },
+  "n_placeholders_open": 33,
+  "placeholder_keys": [
+    "prior_qcmm_setting",
+    "prior_qcmm_result",
+    "prior_qcmm_verdict",
+    "prior_gmml_setting",
+    "prior_gmml_result",
+    "prior_gmml_verdict",
+    "prior_qemfn_setting",
+    "prior_qemfn_result",
+    "prior_qemfn_verdict",
+    "prior_qpdl_setting",
+    "prior_qpdl_result",
+    "prior_qpdl_verdict",
+    "prior_role_setting",
+    "prior_role_result",
+    "prior_role_verdict",
+    "prior_calib_setting",
+    "prior_calib_result",
+    "prior_calib_verdict",
+    "related_work_verify",
+    "headline_claim",
+    "external_validation",
+    "authors",
+    "venue",
+    "abstract_motivation",
+    "intro_prose",
+    "related_prose",
+    "budget_prose",
+    "sensitivity_prose",
+    "narrative_claim",
+    "ablation_prose",
+    "arch_prose",
+    "conclusion",
+    "availability"
+  ],
+  "evidence_checklist_available": "18/18"
+}

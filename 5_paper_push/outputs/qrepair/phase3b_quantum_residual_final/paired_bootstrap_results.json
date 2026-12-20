@@ -1,0 +1,26 @@
+{
+  "E4_RBF_vs_E4": {
+    "accuracy_delta_pp_mean": 0.5687830687830687,
+    "accuracy_delta_pp_ci": [
+      -2.64550264550264,
+      3.703703703703698
+    ],
+    "macro_f1_delta_pp_mean": 0.5108980466835147,
+    "macro_f1_delta_pp_ci": [
+      -3.7947271672499214,
+      4.685698972859289
+    ]
+  },
+  "E4_Quantum_vs_E4": {
+    "accuracy_delta_pp_mean": -1.0526455026455024,
+    "accuracy_delta_pp_ci": [
+      -5.291005291005291,
+      2.645502645502651
+    ],
+    "macro_f1_delta_pp_mean": 0.37201928594019373,
+    "macro_f1_delta_pp_ci": [
+      -4.830342707444529,
+      5.487849538737275
+    ]
+  }
+}

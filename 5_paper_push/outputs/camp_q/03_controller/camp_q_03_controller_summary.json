@@ -1,0 +1,385 @@
+{
+  "notebook": "CAMP-Q_03_Controller_Design",
+  "gate_passed": true,
+  "calibration_source": "phase02_csv",
+  "phase02_h1_holds": true,
+  "sigma_hat_c": {
+    "both": 2.0310877120595934,
+    "image_only": 2.0385182443048144,
+    "clinical_only": 2.03892491517603
+  },
+  "sigma_hat_free_slope": {
+    "both": -0.4908275054881445,
+    "image_only": -0.48193175292299795,
+    "clinical_only": -0.4866890801136389
+  },
+  "calibration_mode": "analytic",
+  "shot_grid": [
+    10,
+    50,
+    100,
+    500
+  ],
+  "controller_hyperparameters": {
+    "form": "ucb",
+    "beta": 1.0,
+    "prior_mean": 0.0,
+    "prior_sd": 0.5,
+    "gain_noise_scale": 1.0,
+    "rho": 0.5,
+    "gap_floor": 0.02,
+    "cost_overhead": 0.0,
+    "cost_exponent": 0.0,
+    "lookahead_every": 10,
+    "lookahead_shots": 100
+  },
+  "unit_tests": {
+    "T1_recovery": {
+      "pass": true,
+      "detail": {
+        "0.25": {
+          "recovery": 1.0,
+          "min_required": 0.95,
+          "pass": true
+        },
+        "0.5": {
+          "recovery": 1.0,
+          "min_required": 0.9,
+          "pass": true
+        },
+        "1.0": {
+          "recovery": 0.96,
+          "min_required": 0.8,
+          "pass": true
+        },
+        "2.0": {
+          "recovery": 0.79,
+          "min_required": 0.6,
+          "pass": true
+        }
+      }
+    },
+    "T2_calibration": {
+      "pass": true,
+      "detail": {
+        "both": 0.0042,
+        "image_only": 0.0044,
+        "clinical_only": 0.007
+      }
+    },
+    "T3_allocation": {
+      "pass": true,
+      "detail": {
+        "sigma_monotone": true,
+        "shots_contenders_vs_loser": [
+          500,
+          500,
+          100
+        ]
+      }
+    },
+    "T4_precision_weighting": {
+      "pass": true,
+      "detail": {
+        "posterior_mean": 1.0396029310862067
+      }
+    },
+    "T5_miscalibration": {
+      "pass": true,
+      "detail": {
+        "x1.3": 0.9433333333333334,
+        "x0.77": 0.97
+      }
+    },
+    "T6_lookahead_amortised": {
+      "pass": true,
+      "detail": {
+        "calls": 30,
+        "expected": 30
+      }
+    },
+    "T7_overhead": {
+      "pass": true,
+      "detail": {
+        "ms_per_decision": 0.0253
+      }
+    }
+  },
+  "toy_policy_matrix": [
+    {
+      "noise_scale": 0.25,
+      "policy": "A",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.25,
+      "policy": "B",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.25,
+      "policy": "C",
+      "recovery": 0.9833333333333333,
+      "mean_regret": 0.0030000000000000005,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.25,
+      "policy": "D",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.25,
+      "policy": "E",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.25,
+      "policy": "UCB1",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.5,
+      "policy": "A",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.5,
+      "policy": "B",
+      "recovery": 0.9866666666666667,
+      "mean_regret": 0.0020000000000000005,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.5,
+      "policy": "C",
+      "recovery": 0.9033333333333333,
+      "mean_regret": 0.015,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.5,
+      "policy": "D",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.5,
+      "policy": "E",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 0.5,
+      "policy": "UCB1",
+      "recovery": 1.0,
+      "mean_regret": 0.0,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 1.0,
+      "policy": "A",
+      "recovery": 0.93,
+      "mean_regret": 0.0105,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 1.0,
+      "policy": "B",
+      "recovery": 0.9166666666666666,
+      "mean_regret": 0.014000000000000004,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 1.0,
+      "policy": "C",
+      "recovery": 0.8533333333333334,
+      "mean_regret": 0.022500000000000006,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 1.0,
+      "policy": "D",
+      "recovery": 0.96,
+      "mean_regret": 0.006000000000000001,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 1.0,
+      "policy": "E",
+      "recovery": 0.96,
+      "mean_regret": 0.006000000000000001,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 1.0,
+      "policy": "UCB1",
+      "recovery": 0.9666666666666667,
+      "mean_regret": 0.005000000000000002,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 2.0,
+      "policy": "A",
+      "recovery": 0.75,
+      "mean_regret": 0.0425,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 2.0,
+      "policy": "B",
+      "recovery": 0.7333333333333333,
+      "mean_regret": 0.047500000000000014,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 2.0,
+      "policy": "C",
+      "recovery": 0.6866666666666666,
+      "mean_regret": 0.057,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 2.0,
+      "policy": "D",
+      "recovery": 0.79,
+      "mean_regret": 0.037000000000000005,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 2.0,
+      "policy": "E",
+      "recovery": 0.79,
+      "mean_regret": 0.037000000000000005,
+      "mean_shots": 3000.0
+    },
+    {
+      "noise_scale": 2.0,
+      "policy": "UCB1",
+      "recovery": 0.7966666666666666,
+      "mean_regret": 0.035500000000000004,
+      "mean_shots": 3000.0
+    }
+  ],
+  "ucb_vs_thompson": [
+    {
+      "noise_scale": 0.25,
+      "form": "ucb",
+      "recovery": 1.0,
+      "mean_regret": 0.0
+    },
+    {
+      "noise_scale": 0.25,
+      "form": "thompson",
+      "recovery": 1.0,
+      "mean_regret": 0.0
+    },
+    {
+      "noise_scale": 0.5,
+      "form": "ucb",
+      "recovery": 1.0,
+      "mean_regret": 0.0
+    },
+    {
+      "noise_scale": 0.5,
+      "form": "thompson",
+      "recovery": 0.84,
+      "mean_regret": 0.024000000000000004
+    },
+    {
+      "noise_scale": 1.0,
+      "form": "ucb",
+      "recovery": 0.96,
+      "mean_regret": 0.006000000000000001
+    },
+    {
+      "noise_scale": 1.0,
+      "form": "thompson",
+      "recovery": 0.77,
+      "mean_regret": 0.037500000000000006
+    },
+    {
+      "noise_scale": 2.0,
+      "form": "ucb",
+      "recovery": 0.79,
+      "mean_regret": 0.037000000000000005
+    },
+    {
+      "noise_scale": 2.0,
+      "form": "thompson",
+      "recovery": 0.6933333333333334,
+      "mean_regret": 0.0535
+    }
+  ],
+  "cost_exponent_sweep": [
+    {
+      "cost_exponent": 0.0,
+      "noise_scale": 0.5,
+      "recovery": 1.0,
+      "mean_regret": 0.0
+    },
+    {
+      "cost_exponent": 0.0,
+      "noise_scale": 1.0,
+      "recovery": 0.96,
+      "mean_regret": 0.006000000000000001
+    },
+    {
+      "cost_exponent": 0.25,
+      "noise_scale": 0.5,
+      "recovery": 1.0,
+      "mean_regret": 0.0
+    },
+    {
+      "cost_exponent": 0.25,
+      "noise_scale": 1.0,
+      "recovery": 0.96,
+      "mean_regret": 0.006000000000000001
+    },
+    {
+      "cost_exponent": 0.5,
+      "noise_scale": 0.5,
+      "recovery": 0.8733333333333333,
+      "mean_regret": 0.029000000000000005
+    },
+    {
+      "cost_exponent": 0.5,
+      "noise_scale": 1.0,
+      "recovery": 0.9633333333333334,
+      "mean_regret": 0.005500000000000001
+    },
+    {
+      "cost_exponent": 1.0,
+      "noise_scale": 0.5,
+      "recovery": 0.5633333333333334,
+      "mean_regret": 0.107
+    },
+    {
+      "cost_exponent": 1.0,
+      "noise_scale": 1.0,
+      "recovery": 0.96,
+      "mean_regret": 0.006500000000000001
+    }
+  ],
+  "decision_latency_ms": 0.0253,
+  "controller_module": "D:\\491_Project\\5_paper_push\\notebooks\\CAMP_Q_New\\camp_q_controller.py",
+  "open_items_for_phase_04": [
+    "Calibrate GAIN_NOISE_SCALE from the empirical variance of real lookahead deltas (currently an assumption: gain noise proportional to gradient error).",
+    "Supply the real lookahead_fn (worst-pattern val-loss delta after 1-few steps on pattern p).",
+    "No placeholder fallback is active; Phase 02 CSV calibration is the source of record."
+  ]
+}

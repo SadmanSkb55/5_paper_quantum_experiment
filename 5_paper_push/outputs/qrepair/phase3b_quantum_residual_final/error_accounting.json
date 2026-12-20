@@ -1,0 +1,14 @@
+{
+  "E4_RBF": {
+    "recovered_errors": 5,
+    "new_errors_introduced": 4,
+    "net_corrected": 1,
+    "n_patients": 189
+  },
+  "E4_Quantum": {
+    "recovered_errors": 7,
+    "new_errors_introduced": 9,
+    "net_corrected": -2,
+    "n_patients": 189
+  }
+}

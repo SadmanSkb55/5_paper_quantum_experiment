@@ -1,0 +1,5 @@
+architecture,role,missing_modality,complete_macro_f1,missing_macro_f1,complete_minus_missing
+DataReuploading,FusionReplacement,image_only,0.3143330929571534,0.4137294618660473,-0.09939636890889392
+DataReuploading,FusionReplacement,clinical_only,0.3143330929571534,0.495752414987437,-0.1814193220302836
+DataReuploading,Augmentation,image_only,0.7147071002783455,0.6835612998917785,0.031145800386567002
+DataReuploading,Augmentation,clinical_only,0.7147071002783455,0.5730530744586285,0.14165402581971698

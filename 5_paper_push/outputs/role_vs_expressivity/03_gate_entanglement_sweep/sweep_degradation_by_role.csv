@@ -1,0 +1,3 @@
+role,degradation_image_only,degradation_clinical_only
+Augmentation,0.05618389533030592,0.03572632280386033
+FusionReplacement,-0.013125980914452853,-0.1135709769680187

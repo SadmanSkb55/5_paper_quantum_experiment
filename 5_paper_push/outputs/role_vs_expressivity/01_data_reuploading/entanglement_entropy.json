@@ -1,0 +1,7 @@
+{
+  "architecture": "DataReuploading",
+  "role": "FusionReplacement",
+  "n_reuploads": 3,
+  "n_qubits": 12,
+  "meyer_wallach_entropy": 0.7130195024312243
+}
